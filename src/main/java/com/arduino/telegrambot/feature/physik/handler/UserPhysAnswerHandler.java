@@ -47,9 +47,6 @@ public class UserPhysAnswerHandler implements UpdateHandler {
     private KeyboardBuilder keyboardBuilder;
 
     @Autowired
-    private PhysTaskInfoProcessor physicsTaskDailyInfo;
-
-    @Autowired
     private PhysicsTaskDailyInfoService physicsTaskDailyInfoService;
 
     @Override

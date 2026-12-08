@@ -23,6 +23,7 @@ public class DispatcherImpl implements Dispatcher {
 
         for (UpdateHandler handler : handlers) {
             if (handler.isApplicable(userRequest)){
+                System.out.println("Выбран handler: " + handler.toString());
                 handler.handle(userRequest);
                 break;
             }

@@ -22,7 +22,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 
 @Component
-@Order(1)
+@Order()
 public class UserPhysAnswerHandler implements UpdateHandler {
 
     @Autowired

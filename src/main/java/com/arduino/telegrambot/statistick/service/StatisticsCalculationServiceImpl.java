@@ -2,9 +2,10 @@ package com.arduino.telegrambot.statistick.service;
 
 import com.arduino.telegrambot.entity.User;
 import com.arduino.telegrambot.model.DailyTaskInfo;
+import com.arduino.telegrambot.service.TaskService;
 import com.arduino.telegrambot.update.TaskStatusService;
 import com.arduino.telegrambot.entity.Task;
-import com.arduino.telegrambot.update.repository.TaskRepository;
+import com.arduino.telegrambot.repository.TaskRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -22,14 +23,14 @@ public class StatisticsCalculationServiceImpl implements StatisticsCalculationSe
     private TaskStatusService taskStatusService;
 
     @Autowired
-    private TaskRepository taskRepository;
+    private TaskService taskService;
 
     @Override
     public List<DailyTaskInfo> getDailyTaskInfoList(User user, LocalDate date) {
 
         List<DailyTaskInfo> dailyTaskInfoList = new ArrayList<>();
 
-        var userActiveTaskInfoList = taskRepository.findByRequiredForStrikeAndActive(true, true);
+        var userActiveTaskInfoList = taskService.findByRequiredForStrikeAndActive(true, true);
         for (Task task : userActiveTaskInfoList) {
             var status = taskStatusService.getStatus(user, task.getTaskType(), date);
             var dailyTaskInfo = DailyTaskInfo.builder()

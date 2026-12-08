@@ -42,18 +42,23 @@ public class AnkiTaskStatusProvider
             ankiDeckDailyInfoList = ankiService.findAnkiDeckDailyInfoListUserByDate(user, date);
         }
 
-//        boolean isCompleted = !ankiDeckDailyInfoList.isEmpty()
-//                && ankiDeckDailyInfoList.stream()
-//                .allMatch(ankiDeckDailyInfo ->
-//                        ankiDeckDailyInfo.getUncompletedCardsCount() == 0
-//                );
+        List<AnkiDeckDailyInfo> filteredAnkiDeckDailyInfoList = ankiDeckDailyInfoList.stream().filter(ankiDeckDailyInfo -> ankiDeckDailyInfo.getAnkiDeckDailyInfoId().getDeckName().equals("Physik")
+                || ankiDeckDailyInfo.getAnkiDeckDailyInfoId().getDeckName().equals("SPS")).toList();
 
-        for (AnkiDeckDailyInfo ankiDeckDailyInfo : ankiDeckDailyInfoList) {
-            if("Physik".equals(ankiDeckDailyInfo.getAnkiDeckDailyInfoId().getDeckName())){
-                return ankiDeckDailyInfo.getUncompletedCardsCount() == 0 ? TaskStatus.COMPLETED : TaskStatus.NOT_COMPLETED;
-            }
-        }
-        return TaskStatus.NOT_COMPLETED;
+        boolean isCompleted = !filteredAnkiDeckDailyInfoList.isEmpty()
+                && ankiDeckDailyInfoList.stream()
+                .allMatch(ankiDeckDailyInfo ->
+                        ankiDeckDailyInfo.getUncompletedCardsCount() == 0
+                );
+
+//        for (AnkiDeckDailyInfo ankiDeckDailyInfo : ankiDeckDailyInfoList) {
+//            if("Physik".equals(ankiDeckDailyInfo.getAnkiDeckDailyInfoId().getDeckName())){
+//                return ankiDeckDailyInfo.getUncompletedCardsCount() == 0 ? TaskStatus.COMPLETED : TaskStatus.NOT_COMPLETED;
+//            }
+//        }
+
+        return isCompleted ? TaskStatus.COMPLETED : TaskStatus.NOT_COMPLETED;
+//        return TaskStatus.NOT_COMPLETED;
     }
 
     private @NonNull List<AnkiDeckDailyInfo> getUpdatedAnkiDeckDailyInfoList(User user, LocalDate date) {

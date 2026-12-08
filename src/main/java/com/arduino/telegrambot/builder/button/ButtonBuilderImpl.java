@@ -1,6 +1,8 @@
 package com.arduino.telegrambot.builder.button;
 
 import com.arduino.telegrambot.entity.Callback;
+import com.arduino.telegrambot.entity.Task;
+import com.arduino.telegrambot.enummeration.TaskType;
 import com.arduino.telegrambot.feature.anki.enummeration.AnkiAnswer;
 import com.arduino.telegrambot.service.CallbackService;
 import org.jspecify.annotations.NonNull;
@@ -20,110 +22,56 @@ public class ButtonBuilderImpl implements ButtonBuilder {
 
     @Override
     public InlineKeyboardButton buildMainMenuButton() {
+        return buildButtonWithoutRequest("start", "Главное меню");
 
-        var hash = getHashWithoutRequest("start");
-
-        var button = new InlineKeyboardButton();
-        button.setText("Главное меню");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
     }
 
     @Override
     public InlineKeyboardButton buildAppsInfoButton() {
-        var hash = getHashWithoutRequest("appsInfo");
-
-        var button = new InlineKeyboardButton();
-        button.setText("ℹ Apps Info");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("appsInfo", "ℹ Apps Info");
     }
 
     @Override
     public InlineKeyboardButton buildBackToMainMenuButton() {
-
-        var hash = getHashWithoutRequest("backToMainMenu");
-
-        var button = new InlineKeyboardButton();
-        button.setText("\uD83C\uDFE0 Гл. меню");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("backToMainMenu", "\uD83C\uDFE0 Гл. меню");
     }
 
     //physTask
 
     @Override
     public InlineKeyboardButton buildPhysTaskMenuButton() {
-        var hash = getHashWithoutRequest("physTaskMenu");
-        var button = new InlineKeyboardButton();
-        button.setText("Задачи по физике");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("physTaskMenu", "Задачи по физике");
     }
 
     @Override
     public InlineKeyboardButton buildAdditionalTaskMenuButton() {
-        var hash = getHashWithoutRequest("additionalTask");
-        var button = new InlineKeyboardButton();
-        button.setText("Доп. задания");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("additionalTaskMenu", "Доп. задания");
     }
 
     @Override
     public InlineKeyboardButton buildStatisticsButton() {
-
-        var hash = getHashWithoutRequest("statistics");
-
-        var button = new InlineKeyboardButton();
-        button.setText("\uD83D\uDCCA Статистика");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("statistics", "\uD83D\uDCCA Статистика");
     }
 
     @Override
     public InlineKeyboardButton buildSettingButton() {
-
-        var hash = getHashWithoutRequest("settingPhys");
-
-        var button = new InlineKeyboardButton();
-        button.setText("🎚️Настройки");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("settingPhys", "🎚️Настройки");
     }
 
     @Override
     public InlineKeyboardButton buildExcludeCompletedTaskButton(boolean isExclude) {
-
-        var hash = getHashWithoutRequest("excludeCompletedTask");
-
         String check = isExclude ? "✅" : "☑️";
-
-        var button = new InlineKeyboardButton();
-        button.setText(String.format("Искл. пройденные %s", check));
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("excludeCompletedTask", String.format("Искл. пройденные %s", check));
     }
 
     @Override
     public InlineKeyboardButton buildFilterButton() {
-
-        var hash = getHashWithoutRequest("filterPhys");
-
-        var button = new InlineKeyboardButton();
-        button.setText("\uD83D\uDD0E Фильтр");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("filterPhys", "\uD83D\uDD0E Фильтр");
     }
 
     @Override
     public InlineKeyboardButton buildPhysTaskStartButton() {
-        var hash = getHashWithoutRequest("physTask");
-
-        var button = new InlineKeyboardButton();
-        button.setText("\uD83D\uDCA1 Решить задачу");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("physTask", "\uD83D\uDCA1 Решить задачу");
     }
 
 
@@ -131,34 +79,17 @@ public class ButtonBuilderImpl implements ButtonBuilder {
 
     @Override
     public InlineKeyboardButton buildGiveAnswerPhysButton() {
-
-        var hash = getHashWithoutRequest("givePhysAnswer");
-
-        var button = new InlineKeyboardButton();
-        button.setText("\uD83D\uDE4B\uD83C\uDFFB\u200D♂\uFE0F Дать ответ");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("givePhysAnswer", "\uD83D\uDE4B\uD83C\uDFFB\u200D♂\uFE0F Дать ответ");
     }
 
     @Override
     public InlineKeyboardButton buildCancelPhysTaskButton() {
-
-        var hash = getHashWithoutRequest("cancelPhysTask");
-
-        var button = new InlineKeyboardButton();
-        button.setText("\uD83D\uDD01 Сбросить задачу");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("cancelPhysTask", "\uD83D\uDD01 Сбросить задачу");
     }
 
     @Override
     public InlineKeyboardButton buildCancelPhysAnswerButton() {
-        var hash = getHashWithoutRequest("cancelPhysAnswer");
-
-        var button = new InlineKeyboardButton();
-        button.setText("\uD83D\uDEAB Отменить ответ");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("cancelPhysAnswer", "\uD83D\uDEAB Отменить ответ");
     }
 
     @Override
@@ -172,46 +103,22 @@ public class ButtonBuilderImpl implements ButtonBuilder {
 
     @Override
     public InlineKeyboardButton buildCorrectingResultTrueButton() {
-
-        var hash = getHashWithoutRequest("changeToTrue");
-
-        var button = new InlineKeyboardButton();
-        button.setText("✅");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("changeToTrue", "✅");
     }
 
     @Override
     public InlineKeyboardButton buildCorrectingResultFalseButton() {
-
-        var hash = getHashWithoutRequest("changeToFalse");
-
-        var button = new InlineKeyboardButton();
-        button.setText("❌");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("changeToFalse", "❌");
     }
 
     @Override
     public InlineKeyboardButton buildAskAiButton() {
-
-        var hash = getHashWithoutRequest("askAi");
-
-        var button = new InlineKeyboardButton();
-        button.setText("\uD83E\uDDE0 Спроси ИИ");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("askAi", "\uD83E\uDDE0 Спроси ИИ");
     }
 
     @Override
     public InlineKeyboardButton buildInfoButton(String text) {
-
-        var hash = getHashWithoutRequest("info");
-
-        var button = new InlineKeyboardButton();
-        button.setText(text);
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("info", text);
     }
 
 
@@ -219,126 +126,64 @@ public class ButtonBuilderImpl implements ButtonBuilder {
 
     @Override
     public InlineKeyboardButton buildRadConverterStartButton() {
-
-        var hash = getHashWithoutRequest("radConverter");
-
-        var button = new InlineKeyboardButton();
-        button.setText("\uD83D\uDD22 Системы счисления");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("radConverter", "\uD83D\uDD22 Системы счисления");
     }
 
     @Override
     public InlineKeyboardButton buildGiveAnswerButton() {
-
-        var hash = getHashWithoutRequest("giveAnswer");
-
-        var button = new InlineKeyboardButton();
-        button.setText("Дать ответ");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("giveAnswer", "Дать ответ");
     }
 
     @Override
     public InlineKeyboardButton buildCancelTaskButton() {
-        var hash = getHashWithoutRequest("cancelTask");
-
-        var button = new InlineKeyboardButton();
-        button.setText("Сбросить текущее задание");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("cancelTask", "Сбросить текущее задание");
     }
 
     @Override
     public InlineKeyboardButton buildCancelAnswerButton() {
-        var hash = getHashWithoutRequest("cancelRadAnswer");
-
-        var button = new InlineKeyboardButton();
-        button.setText("🚫 Отменить ответ");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("cancelRadAnswer", "🚫 Отменить ответ");
     }
 
 
     @Override
     public InlineKeyboardButton buildAnkiMenuButton() {
-
-        var hash = getHashWithoutRequest("ankiMenu");
-
-        var button = new InlineKeyboardButton();
-        button.setText("Карточки Anki");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("ankiMenu", "Карточки Anki");
     }
 
     @Override
     public InlineKeyboardButton buildDeckNameButton(String deckName) {
-        var hash = getHashWithRequest("showAnkiCard", deckName);
-
-        var button = new InlineKeyboardButton();
-        button.setText(deckName);
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithRequest("showAnkiCard", deckName, deckName);
     }
 
     @Override
     public InlineKeyboardButton buildShowAnkiAnswerButton() {
-
-        var hash = getHashWithoutRequest("showAnkiAnswer");
-
-        var button = new InlineKeyboardButton();
-        button.setText("Показать ответ");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("showAnkiAnswer", "Показать ответ");
     }
 
     @Override
     public InlineKeyboardButton buildDeleteAnkiCardButton() {
-
-        var hash = getHashWithoutRequest("confirmDeleteAnkiCard");
-
-        var button = new InlineKeyboardButton();
-        button.setText("⛔️");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("confirmDeleteAnkiCard", "⛔️");
     }
 
     @Override
     public InlineKeyboardButton buildAnkiOptionAnswerButton(AnkiAnswer ankiAnswer) {
-
-        var hash = getHashWithRequest("processAnkiAnswer", String.valueOf(ankiAnswer.getIndex()));
-
-        var button = new InlineKeyboardButton();
-        button.setText(ankiAnswer.getButtonText());
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithRequest("processAnkiAnswer", ankiAnswer.getButtonText(), String.valueOf(ankiAnswer.getIndex()));
     }
 
 
     @Override
     public InlineKeyboardButton buildDuoCardsMenuButton() {
-
-        var hash = getHashWithoutRequest("duoCardsMenu");
-
-        var button = new InlineKeyboardButton();
-        button.setText("DuoCards");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("duoCardsMenu", "DuoCards");
     }
 
     @Override
     public InlineKeyboardButton buildStartDuoCardsButton() {
-
-        var hash = getHashWithoutRequest("startDuoCards");
-
-        var button = new InlineKeyboardButton();
-        button.setText("Начать занятие");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("startDuoCards", "Начать занятие");
     }
 
     @Override
     public InlineKeyboardButton buildYouglishStartButton(String word) {
+
         WebAppInfo webAppInfo = new WebAppInfo();
 
         String url = /*"https://app.radixbot.eu.org/?word="*/"https://lafayette-vampire-cancel-huntington.trycloudflare.com/?word=" +
@@ -353,18 +198,12 @@ public class ButtonBuilderImpl implements ButtonBuilder {
 
     @Override
     public InlineKeyboardButton buildShowAnswerDuoCardsButton() {
-        var hash = getHashWithoutRequest("showAnswerDuocards");
-
-        var button = new InlineKeyboardButton();
-        button.setText("Показать ответ");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("showAnswerDuocards", "Показать ответ");
     }
 
     @Override
     public InlineKeyboardButton buildAnswerOptionDuoCardsButton(AnkiAnswer ankiAnswer) {
         var hash = getHashWithRequest("duoCardsAnswer", String.valueOf(ankiAnswer.getIndex()));
-
         var button = new InlineKeyboardButton();
         button.setText(ankiAnswer.getButtonText());
         button.setCallbackData(String.valueOf(hash));
@@ -373,149 +212,72 @@ public class ButtonBuilderImpl implements ButtonBuilder {
 
     @Override
     public InlineKeyboardButton buildAddNewDuoCardButton() {
-        var hash = getHashWithoutRequest("addNewNote");
-        var button = new InlineKeyboardButton();
-        button.setText("Добавить новую карточку");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("addNewNote", "Добавить новую карточку");
     }
 
     @Override
     public InlineKeyboardButton buildCancelAddNewNoteButton() {
-        var hash = getHashWithoutRequest("cancelAddNewNote");
-        var button = new InlineKeyboardButton();
-        button.setText("Отменить добавление новой карточки.");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("cancelAddNewNote", "Отменить добавление новой карточки");
     }
 
     @Override
     public InlineKeyboardButton buildChangeExampleButton() {
-        var hash = getHashWithoutRequest("changeExample");
-        var button = new InlineKeyboardButton();
-        button.setText("Сменить пример");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("changeExample", "Сменить пример");
     }
 
     @Override
     public InlineKeyboardButton buildSaveNewDuoCardButton() {
-        var hash = getHashWithoutRequest("saveDuoCard");
-        var button = new InlineKeyboardButton();
-        button.setText("Сохранить новую карточку");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("saveDuoCard", "Сохранить новую карточку");
     }
 
     @Override
     public InlineKeyboardButton buildSentenceExampleExercise() {
-        var hash = getHashWithoutRequest("sentenceExercise");
-        var button = new InlineKeyboardButton();
-        button.setText("Упражнение с предложениями.");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("sentenceExercise", "Упражнение с предложениями");
     }
 
     @Override
     public InlineKeyboardButton buildChangeSentenceExercise() {
-        var hash = getHashWithoutRequest("changeSentenceExercise");
-        var button = new InlineKeyboardButton();
-        button.setText("Сменить задание");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("changeSentenceExercise", "Сменить задание");
     }
 
     @Override
     public InlineKeyboardButton buildCancelSentenceExercise() {
-        var hash = getHashWithoutRequest("cancelSentenceExercise");
-        var button = new InlineKeyboardButton();
-        button.setText("Отменить ответ");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("cancelSentenceExercise", "Отменить ответ");
     }
 
     @Override
     public InlineKeyboardButton buildAcceptSentenceExercise() {
-        var hash = getHashWithoutRequest("acceptSentenceExercise");
-        var button = new InlineKeyboardButton();
-        button.setText("Дать ответ");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("acceptSentenceExercise", "Дать ответ");
     }
 
     @Override
     public InlineKeyboardButton buildCancelSaveMedia() {
-        var hash = getHashWithoutRequest("cancelSaveMedia");
-        var button = new InlineKeyboardButton();
-        button.setText("Отменить сохранение файла");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("cancelSaveMedia", "Отменить сохранение файла");
     }
 
     @Override
     public InlineKeyboardButton buildAdminButton() {
-        var hash = getHashWithoutRequest("adminMenu");
-        var button = new InlineKeyboardButton();
-        button.setText("Админка");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("adminMenu", "Админка");
     }
 
     @Override
     public InlineKeyboardButton buildSaveMediaButton() {
-        var hash = getHashWithoutRequest("saveMedia");
-        var button = new InlineKeyboardButton();
-        button.setText("Сохранить медиа");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
-    }
-
-    @Override
-    public InlineKeyboardButton buildPushUpButton() {
-        var hash = getHashWithoutRequest("checkPullUpTask");
-        var button = new InlineKeyboardButton();
-        button.setText("Отжимания");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
-    }
-
-    @Override
-    public InlineKeyboardButton buildMeditationButton() {
-        var hash = getHashWithoutRequest("checkMeditationTask");
-        var button = new InlineKeyboardButton();
-        button.setText("Медитация");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("saveMedia", "Сохранить медиа");
     }
 
     @Override
     public InlineKeyboardButton buildCancelDeleteCardButton() {
-        var hash = getHashWithoutRequest("cancelDeleteCard");
-
-        var button = new InlineKeyboardButton();
-        button.setText("🚫 Отменить");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("cancelDeleteCard", "🚫 Отменить");
     }
 
     @Override
     public InlineKeyboardButton buildConfirmDeleteCardButton() {
-        var hash = getHashWithoutRequest("deleteAnkiCard");
-
-        var button = new InlineKeyboardButton();
-        button.setText("✅ Подтвердить");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("deleteAnkiCard", "✅ Подтвердить");
     }
 
     @Override
     public InlineKeyboardButton buildMarkAnkiCardButton() {
-        var hash = getHashWithoutRequest("markAnkiCard");
-
-        var button = new InlineKeyboardButton();
-        button.setText("🚩");
-        button.setCallbackData(String.valueOf(hash));
-        return button;
+        return buildButtonWithoutRequest("markAnkiCard", "🚩");
     }
 
 
@@ -542,5 +304,28 @@ public class ButtonBuilderImpl implements ButtonBuilder {
             callbackService.save(callback);
         }
         return hash;
+    }
+
+    @Override
+    public InlineKeyboardButton buildButtonWithoutRequest(String handler, String buttonText) {
+        var hash = getHashWithoutRequest(handler);
+        var button = new InlineKeyboardButton();
+        button.setText(buttonText);
+        button.setCallbackData(String.valueOf(hash));
+        return button;
+    }
+
+    @Override
+    public InlineKeyboardButton buildButtonWithRequest(String handler, String buttonText, String request) {
+        var hash = getHashWithRequest(handler, request);
+        var button = new InlineKeyboardButton();
+        button.setText(buttonText);
+        button.setCallbackData(String.valueOf(hash));
+        return button;
+    }
+
+    @Override
+    public InlineKeyboardButton buildAdditionalButton(Task task) {
+        return buildButtonWithRequest("additionalTask", task.getTaskType().getDescription(), task.getCode());
     }
 }

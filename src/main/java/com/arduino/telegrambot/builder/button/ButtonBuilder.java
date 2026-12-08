@@ -1,5 +1,7 @@
 package com.arduino.telegrambot.builder.button;
 
+import com.arduino.telegrambot.entity.Task;
+import com.arduino.telegrambot.enummeration.TaskType;
 import com.arduino.telegrambot.feature.anki.enummeration.AnkiAnswer;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardButton;
 
@@ -65,8 +67,10 @@ public interface ButtonBuilder {
     InlineKeyboardButton buildAdminButton();
 
     InlineKeyboardButton buildSaveMediaButton();
-    InlineKeyboardButton buildPushUpButton();
-    InlineKeyboardButton buildMeditationButton();
 
+    InlineKeyboardButton buildAdditionalButton(Task task);
 
+    InlineKeyboardButton buildButtonWithoutRequest(String handler, String buttonText);
+
+    InlineKeyboardButton buildButtonWithRequest(String handler, String buttonText, String request);
 }

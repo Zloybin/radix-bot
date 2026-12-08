@@ -2,6 +2,7 @@ package com.arduino.telegrambot.entity;
 
 import com.arduino.telegrambot.enummeration.TaskStatus;
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 

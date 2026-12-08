@@ -2,6 +2,7 @@ package com.arduino.telegrambot.builder.keyboard;
 
 import com.arduino.telegrambot.builder.button.ButtonBuilder;
 import com.arduino.telegrambot.builder.button.procesor.ButtonProcessor;
+import com.arduino.telegrambot.entity.Task;
 import com.arduino.telegrambot.feature.anki.enummeration.AnkiAnswer;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -448,25 +449,23 @@ public class KeyboardBuilderImpl implements KeyboardBuilder {
     }
 
     @Override
-    public InlineKeyboardMarkup buildAdditionalTaskMenuKeyboard() {
-        var pushUpButton = buttonBuilder.buildPushUpButton();
-        var meditationButton = buttonBuilder.buildMeditationButton();
+    public InlineKeyboardMarkup buildAdditionalTaskMenuKeyboard(List<Task> additionalTaskList) {
+        var rows = new ArrayList<List<InlineKeyboardButton>>();
+
+        additionalTaskList.forEach(task -> {
+            var additionalTaskButton = buttonBuilder.buildAdditionalButton(task);
+            var row = new ArrayList<InlineKeyboardButton>();
+            row.add(additionalTaskButton);
+            rows.add(row);
+        });
+
         var mainMenuButton = buttonBuilder.buildMainMenuButton();
         var backToMainMenu = buttonProcessor.renameButton(mainMenuButton, "Назад");
 
-        var row1 = new ArrayList<InlineKeyboardButton>();
-        row1.add(pushUpButton);
+        var row = new ArrayList<InlineKeyboardButton>();
+        row.add(backToMainMenu);
 
-        var row2 = new ArrayList<InlineKeyboardButton>();
-        row2.add(meditationButton);
-
-        var row3 = new ArrayList<InlineKeyboardButton>();
-        row3.add(backToMainMenu);
-
-        var rows = new ArrayList<List<InlineKeyboardButton>>();
-        rows.add(row1);
-        rows.add(row2);
-        rows.add(row3);
+        rows.add(row);
         return new InlineKeyboardMarkup(rows);
     }
 

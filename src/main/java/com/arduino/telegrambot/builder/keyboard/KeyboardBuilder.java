@@ -1,5 +1,6 @@
 package com.arduino.telegrambot.builder.keyboard;
 
+import com.arduino.telegrambot.entity.Task;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
 
 import java.util.List;
@@ -64,5 +65,5 @@ public interface KeyboardBuilder {
 
     InlineKeyboardMarkup buildBackToAdminMenu();
 
-    InlineKeyboardMarkup buildAdditionalTaskMenuKeyboard();
+    InlineKeyboardMarkup buildAdditionalTaskMenuKeyboard(List<Task> additionalTaskList);
 }

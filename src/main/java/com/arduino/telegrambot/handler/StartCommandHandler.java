@@ -143,9 +143,6 @@ public class StartCommandHandler implements UpdateHandler {
             System.out.println(physicsTask.getId() + " " + physicsTask.getClassNumber());
         });
 
-        user.setState(UserState.FREE);
-        userService.save(user);
-
         User savedUser = userService.save(user);
 
         var text = templateProcessor.processGreetingsTemplate(firstname, lastname, dailyTaskInfoList, strikeInfoList, completedPhysicsTaskCount, physicsTaskGoalValue, duoCardsSentenceDailyInfo.getCompletedDuoCardsSentenceTaskCount(), duoCardsSentenceDailyInfo.getDuoCardsSentenceGoal(), actualStrikeValue, updatedBestStrikeValue);

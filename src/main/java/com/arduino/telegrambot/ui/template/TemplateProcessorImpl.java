@@ -1,5 +1,6 @@
 package com.arduino.telegrambot.ui.template;
 
+import com.arduino.telegrambot.enummeration.TaskStatus;
 import com.arduino.telegrambot.feature.anki.model.AnkiMenuDeckInfo;
 import com.arduino.telegrambot.feature.duocards.deck.enummeration.AnkiTemplate;
 import com.arduino.telegrambot.feature.anki.model.AnkiCurrentCard;
@@ -56,6 +57,12 @@ public class TemplateProcessorImpl implements TemplateProcessor {
 
         //strike table
         context.setVariable("strikeInfoList", strikeInfoList);
+
+
+        boolean hasCompletedTasks = dailyTaskInfoList.stream()
+                .anyMatch(task -> task.getTaskStatus() == TaskStatus.COMPLETED);
+
+        context.setVariable("hasCompletedTasks", hasCompletedTasks);
 
         return engine.process("greetings", context);
     }

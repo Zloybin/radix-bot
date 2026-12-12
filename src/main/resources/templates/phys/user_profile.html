@@ -69,52 +69,40 @@
 </b>
 
 <table bordered striped compact>
-    <tr>
+    <tr th:if="${!#lists.isEmpty(classNumbers)}">
         <td>🏫 Класс</td>
         <td>
-            <b th:if="${#lists.isEmpty(classNumbers)}">-</b>
-            <b th:unless="${#lists.isEmpty(classNumbers)}"
-               th:text="${#strings.listJoin(classNumbers, ', ')}">7, 8</b>
+            <b th:text="${#strings.listJoin(classNumbers, ', ')}">7, 8</b>
         </td>
     </tr>
 
-    <tr>
+    <tr th:if="${!#lists.isEmpty(sections)}">
         <td>📚 Раздел</td>
         <td>
-            <b th:if="${#lists.isEmpty(sections)}">-</b>
-            <b th:unless="${#lists.isEmpty(sections)}"
-               th:text="${#strings.listJoin(sections, ', ')}">Тепловые явления</b>
+            <b th:text="${#strings.listJoin(sections, ', ')}">Тепловые явления</b>
         </td>
     </tr>
 
-    <tr>
+    <tr th:if="${!#lists.isEmpty(taskLevels)}">
         <td>🎚 Уровень</td>
         <td>
-            <b th:if="${#lists.isEmpty(taskLevels)}">-</b>
-            <b th:unless="${#lists.isEmpty(taskLevels)}"
-               th:text="${#strings.listJoin(taskLevels, ', ')}">EASY</b>
+            <b th:text="${#strings.listJoin(taskLevels, ', ')}">EASY</b>
         </td>
     </tr>
 
-    <tr>
+    <tr th:if="${!#lists.isEmpty(titles)}">
         <td>🔤 Название</td>
         <td>
-            <b th:if="${#lists.isEmpty(titles)}">-</b>
-
-            <th:block th:unless="${#lists.isEmpty(titles)}">
-                <th:block th:each="title, stat : ${titles}">
-                    <b th:text="|«${title}»|">«СР №1»</b><th:block th:unless="${stat.last}">, </th:block>
-                </th:block>
+            <th:block th:each="title, stat : ${titles}">
+                <b th:text="|«${title}»|">«СР №1»</b><th:block th:unless="${stat.last}">, </th:block>
             </th:block>
         </td>
     </tr>
 
-    <tr>
+    <tr th:if="${excludeCompleted}">
         <td>✅ Пройденные</td>
         <td>
-            <b th:text="${excludeCompleted} ? '🙈 скрыты' : '👀 показаны'">
-                🙈 скрыты
-            </b>
+            <b>🙈 скрыты</b>
         </td>
     </tr>
 </table>

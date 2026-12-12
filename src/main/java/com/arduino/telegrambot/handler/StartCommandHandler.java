@@ -149,13 +149,6 @@ public class StartCommandHandler implements UpdateHandler {
         var keyboard = keyboardBuilder.buildMainMenu();
 //        var media = telegramMediaService.findByKey("header");
 
-        TaskFilter load = filterDraftService.get(userRequest.getChatId());
-        System.out.println(load);
-        filterDraftService.update(user.getId(), f -> f.toggleClassNumbers(8));
-        filterDraftService.update(user.getId(), f -> f.toggleSection(Section.FORCES));
-        TaskFilter updatedLoad = filterDraftService.get(userRequest.getChatId());
-        System.out.println(updatedLoad);
-
         if ("/start".equals(userRequest.getHandler())) {
             user.setState(UserState.FREE);
             telegramService.sendRichMessage(userRequest.getChatId(), keyboard, text);

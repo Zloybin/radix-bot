@@ -6,6 +6,7 @@ import com.arduino.telegrambot.feature.physik.entity.PhysicsTaskDailyInfo;
 import com.arduino.telegrambot.feature.physik.entity.PhysicsTaskDailyInfoId;
 import com.arduino.telegrambot.feature.physik.service.PhysicsTaskDailyInfoService;
 import com.arduino.telegrambot.feature.physik.service.PhysicsTaskService;
+import com.arduino.telegrambot.feature.physik.validator.PhysAnswerValidator;
 import com.arduino.telegrambot.handler.UpdateHandler;
 import com.arduino.telegrambot.model.UserRequest;
 import com.arduino.telegrambot.feature.physik.service.ResultService;
@@ -32,7 +33,7 @@ public class UserPhysAnswerHandler implements UpdateHandler {
     private ResultService resultService;
 
     @Autowired
-    private AnswerValidator answerValidator;
+    private PhysAnswerValidator physAnswerValidator;
 
     @Autowired
     private TemplateProcessor templateProcessor;
@@ -59,7 +60,7 @@ public class UserPhysAnswerHandler implements UpdateHandler {
         var user = userService.findById(userRequest.getChatId());
         var userAnswer = userRequest.getHandler();
 
-        var result = answerValidator.validatePhysAnswer(user, userAnswer);
+        var result = physAnswerValidator.validatePhysAnswer(user, userAnswer);
 
         resultService.save(result);
         user.getResults().add(result);

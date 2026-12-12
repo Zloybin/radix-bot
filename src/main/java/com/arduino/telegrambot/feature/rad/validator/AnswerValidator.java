@@ -20,9 +20,6 @@ public class AnswerValidator {
     @Autowired
     private final RadConverter radConverter;
 
-    @Autowired
-    private final PhysicsTaskRepository physTaskRepository;
-
     public RadTaskResult validateAnswer(String task, String answer) {
 
 //        validateTask
@@ -60,20 +57,6 @@ public class AnswerValidator {
                 .result(result)
                 .userAnswer(answer)
                 .rightAnswer(rightAnswer)
-                .build();
-    }
-
-    public Result validatePhysAnswer(User user, String answer) {
-
-        var task = physTaskRepository.findById(user.getPhysTaskId()).get();
-        var rightAnswer = task.getAnswer();
-
-        return Result.builder()
-                .result(answer.equals(rightAnswer))
-                .userAnswer(answer)
-                .dueDate(LocalDate.now(ZoneId.systemDefault()))
-                .physicsTask(task)
-                .user(user)
                 .build();
     }
 }

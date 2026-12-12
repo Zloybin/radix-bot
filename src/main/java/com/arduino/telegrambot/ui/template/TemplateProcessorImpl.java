@@ -23,6 +23,7 @@ import org.thymeleaf.context.Context;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Component
 public class TemplateProcessorImpl implements TemplateProcessor {
@@ -69,12 +70,29 @@ public class TemplateProcessorImpl implements TemplateProcessor {
 
 
     @Override
-    public String processUserProfileTemplate(String userName, long tasksCount, long completedTaskCount) {
+    public String processUserProfileTemplate(String userName, long tasksCount, long completedTaskCount, TaskFilter taskFilter) {
         var context = new Context();
 
+        // User profile
         context.setVariable("userName", userName);
+
+// Task statistics
         context.setVariable("tasksCount", tasksCount);
         context.setVariable("completedTaskCount", completedTaskCount);
+
+        context.setVariable("classNumbers", taskFilter.classNumbers().stream().sorted().toList());
+        context.setVariable("sections", taskFilter.sections().stream().sorted()
+                .map(Section::getRussianName).toList());
+        context.setVariable("taskLevels", taskFilter.taskLevels().stream().sorted()
+                .map(TaskLevel::name).toList());
+        context.setVariable("titles", taskFilter.titles().stream().sorted().toList());
+        context.setVariable("excludeCompleted", taskFilter.excludeCompleted());
+        context.setVariable("filterEmpty",
+                taskFilter.classNumbers().isEmpty()
+                        && taskFilter.sections().isEmpty()
+                        && taskFilter.taskLevels().isEmpty()
+                        && taskFilter.titles().isEmpty()
+                        && !taskFilter.excludeCompleted());
 
         return engine.process("./phys/user_profile", context);
     }

@@ -15,7 +15,7 @@ import java.util.Map;
 
 public interface TemplateProcessor {
     String processGreetingsTemplate(String firstname, String lastname, List<DailyTaskInfo> dailyTaskInfoList, List<DailyStrikeInfo> strikeInfoList, int completedPhysicsTaskCount, int physicsTaskGoalValue, int completedDuoCardsSentenceTaskCount, int duoCardsSentenceTaskGoalValue, int actualStrikeValue, int bestStrikeValue);
-    String processUserProfileTemplate(String userName, long tasksCount, long completedTaskCount);
+    String processUserProfileTemplate(String userName, long tasksCount, long completedTaskCount, TaskFilter taskFilter);
     String processRadTaskTemplate(String source, String target, String task);
     String processPhysTaskTemplate(String section, String title, long taskNumber, int selfNumber, String taskLevel, String taskText, int pageNumber);
     String processPhysTaskWaitUserAnswerTemplate();

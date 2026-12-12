@@ -1,3 +1,4 @@
+
 <h3>👤 Профиль пользователя</h3>
 
 <b>Имя:</b>
@@ -5,7 +6,7 @@
 
 <hr/>
 
-<h2>📈 Прогресс</h2>
+<h3>📈 Прогресс</h3>
 
 <aside align="center"
        th:with="progress=${tasksCount > 0 ? completedTaskCount * 100.0 / tasksCount : 0}">
@@ -41,31 +42,96 @@
 
 <hr/>
 
-<blockquote expandable>
+<b>📊 Статистика</b>
 
-    <h3>📚 Статистика</h3>
+<table bordered striped compact>
+    <tr>
+        <td>Всего заданий</td>
+        <td align="right">
+            <b th:text="${tasksCount}">100</b>
+        </td>
+    </tr>
 
-    <table>
-        <tr>
-            <td>Всего заданий</td>
-            <td align="right">
-                <b th:text="${tasksCount}">100</b>
-            </td>
-        </tr>
+    <tr>
+        <td>Выполнено</td>
+        <td align="right">
+            <b th:text="${completedTaskCount}">25</b>
+        </td>
+    </tr>
 
-        <tr>
-            <td>Выполнено</td>
-            <td align="right">
-                <b th:text="${completedTaskCount}">25</b>
-            </td>
-        </tr>
+    <tr>
+        <td>Осталось</td>
+        <td align="right">
+            <b th:text="${tasksCount - completedTaskCount}">75</b>
+        </td>
+    </tr>
+</table>
 
-        <tr>
-            <td>Осталось</td>
-            <td align="right">
-                <b th:text="${tasksCount - completedTaskCount}">75</b>
-            </td>
-        </tr>
-    </table>
+<hr/>
 
-</blockquote>
+<b th:text="${filterEmpty}
+    ? '🔎 Фильтр задач — не применён'
+    : '🔎 Фильтр задач — применён'">
+    🔎 Фильтр задач — применён
+</b>
+
+<table bordered striped compact>
+    <tr>
+        <td>🏫 Класс</td>
+        <td>
+            <b th:if="${#lists.isEmpty(classNumbers)}">-</b>
+            <b th:unless="${#lists.isEmpty(classNumbers)}"
+               th:text="${#strings.listJoin(classNumbers, ', ')}">7, 8</b>
+        </td>
+    </tr>
+
+    <tr>
+        <td>📚 Раздел</td>
+        <td>
+            <b th:if="${#lists.isEmpty(sections)}">-</b>
+            <b th:unless="${#lists.isEmpty(sections)}"
+               th:text="${#strings.listJoin(sections, ', ')}">Тепловые явления</b>
+        </td>
+    </tr>
+
+    <tr>
+        <td>🎚 Уровень</td>
+        <td>
+            <b th:if="${#lists.isEmpty(taskLevels)}">-</b>
+            <b th:unless="${#lists.isEmpty(taskLevels)}"
+               th:text="${#strings.listJoin(taskLevels, ', ')}">EASY</b>
+        </td>
+    </tr>
+
+    <tr>
+        <td>🔤 Название</td>
+        <td>
+            <b th:if="${#lists.isEmpty(titles)}">-</b>
+
+            <th:block th:unless="${#lists.isEmpty(titles)}">
+                <th:block th:each="title, stat : ${titles}">
+                    <b th:text="|«${title}»|">«СР №1»</b><th:block th:unless="${stat.last}">, </th:block>
+                </th:block>
+            </th:block>
+        </td>
+    </tr>
+
+    <tr>
+        <td>✅ Пройденные</td>
+        <td>
+            <b th:text="${excludeCompleted} ? '🙈 скрыты' : '👀 показаны'">
+                🙈 скрыты
+            </b>
+        </td>
+    </tr>
+</table>
+
+<hr/>
+
+<th:block th:if="${filterEmpty}">
+    Ничего не выбрано: показываются все задачи.
+</th:block>
+
+<th:block th:unless="${filterEmpty}">
+    Разные пункты работают вместе (И), значения внутри одного пункта (ИЛИ).
+</th:block>

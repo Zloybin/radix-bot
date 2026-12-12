@@ -1,6 +1,8 @@
 package com.arduino.telegrambot.feature.physik.handler;
 
 import com.arduino.telegrambot.builder.keyboard.KeyboardBuilder;
+import com.arduino.telegrambot.feature.physik.filter.model.TaskFilter;
+import com.arduino.telegrambot.feature.physik.filter.service.UserFilterService;
 import com.arduino.telegrambot.feature.physik.service.PhysicsTaskService;
 import com.arduino.telegrambot.handler.UpdateHandler;
 import com.arduino.telegrambot.model.UserRequest;
@@ -29,6 +31,9 @@ public class PhysTaskMenuHandler implements UpdateHandler {
     @Autowired
     private KeyboardBuilder keyboardBuilder;
 
+    @Autowired
+    private UserFilterService userFilterService;
+
     @Override
     public boolean isApplicable(UserRequest userRequest) {
         return "physTaskMenu".equals(userRequest.getHandler());
@@ -40,8 +45,9 @@ public class PhysTaskMenuHandler implements UpdateHandler {
         var userName = user.getFirstname() + " " + user.getLastname();
         var tasksCount = physicsTaskService.count();
         var completedTaskCount = user.getResults().size();
+        var taskFilter = userFilterService.load(user.getId());
 
-        String text = templateProcessor.processUserProfileTemplate(userName, tasksCount, completedTaskCount);
+        String text = templateProcessor.processUserProfileTemplate(userName, tasksCount, completedTaskCount, taskFilter);
 
         var keyboard = keyboardBuilder.buildPhysTaskMainMenu();
 

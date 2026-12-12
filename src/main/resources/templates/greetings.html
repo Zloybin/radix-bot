@@ -38,16 +38,31 @@
 <br/>
 <hr/>
 
-<br/>
-<summary>🗓️ Сегодня:</summary>
+<summary>🗓️ Сегодня</summary>
+
+<h3>⏳ Нужно выполнить</h3>
 
 <ul>
-    <li th:each="task : ${dailyTaskInfoList}">
-        <input type="checkbox"
-               th:checked="${task.taskStatus.name() == 'COMPLETED'}"/>
+    <li th:each="task : ${dailyTaskInfoList}"
+        th:if="${task.taskStatus.name() != 'COMPLETED'}">
+        <input type="checkbox"/>
         <th:block th:utext="${task.taskDescription}">
             Задача
         </th:block>
+    </li>
+</ul>
+
+<h3>✅ Выполнено</h3>
+
+<ul>
+    <li th:each="task : ${dailyTaskInfoList}"
+        th:if="${task.taskStatus.name() == 'COMPLETED'}">
+        <input type="checkbox" checked/>
+        <s>
+            <th:block th:utext="${task.taskDescription}">
+                Задача
+            </th:block>
+        </s>
     </li>
 </ul>
 

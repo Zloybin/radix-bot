@@ -6,7 +6,7 @@
 
 <hr/>
 
-<h3>📈 Прогресс</h3>
+<b>📈 Прогресс</b>
 
 <aside align="center"
        th:with="progress=${tasksCount > 0 ? completedTaskCount * 100.0 / tasksCount : 0}">
@@ -33,16 +33,9 @@
 
 </aside>
 
-<footer align="center">
-    Выполнено:
-    <b th:text="${completedTaskCount}">25</b>
-    из
-    <b th:text="${tasksCount}">100</b>
-</footer>
-
 <hr/>
 
-<b>📊 Статистика</b>
+<b>📊 Общая Статистика</b>
 
 <table bordered striped compact>
     <tr>
@@ -127,7 +120,7 @@
 </table>
 
 <hr/>
-
+<footer align="center">
 <th:block th:if="${filterEmpty}">
     Ничего не выбрано: показываются все задачи.
 </th:block>
@@ -135,3 +128,4 @@
 <th:block th:unless="${filterEmpty}">
     Разные пункты работают вместе (И), значения внутри одного пункта (ИЛИ).
 </th:block>
+</footer>

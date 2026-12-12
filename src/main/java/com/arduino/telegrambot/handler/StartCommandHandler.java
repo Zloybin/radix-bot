@@ -145,9 +145,6 @@ public class StartCommandHandler implements UpdateHandler {
 
         User savedUser = userService.save(user);
 
-        user.setState(UserState.FREE);
-        userService.save(user);
-
         var text = templateProcessor.processGreetingsTemplate(firstname, lastname, dailyTaskInfoList, strikeInfoList, completedPhysicsTaskCount, physicsTaskGoalValue, duoCardsSentenceDailyInfo.getCompletedDuoCardsSentenceTaskCount(), duoCardsSentenceDailyInfo.getDuoCardsSentenceGoal(), actualStrikeValue, updatedBestStrikeValue);
         var keyboard = keyboardBuilder.buildMainMenu();
 //        var media = telegramMediaService.findByKey("header");

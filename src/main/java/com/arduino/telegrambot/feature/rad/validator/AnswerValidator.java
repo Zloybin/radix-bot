@@ -1,11 +1,11 @@
 package com.arduino.telegrambot.feature.rad.validator;
 
 import com.arduino.telegrambot.entity.User;
+import com.arduino.telegrambot.feature.physik.repository.PhysicsTaskRepository;
 import com.arduino.telegrambot.feature.rad.converter.RadConverter;
 import com.arduino.telegrambot.feature.physik.entity.Result;
 import com.arduino.telegrambot.feature.rad.enummeration.NumberSystem;
 import com.arduino.telegrambot.feature.rad.model.RadTaskResult;
-import com.arduino.telegrambot.feature.physik.repository.PhysTaskRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -21,7 +21,7 @@ public class AnswerValidator {
     private final RadConverter radConverter;
 
     @Autowired
-    private final PhysTaskRepository physTaskRepository;
+    private final PhysicsTaskRepository physTaskRepository;
 
     public RadTaskResult validateAnswer(String task, String answer) {
 
@@ -55,7 +55,6 @@ public class AnswerValidator {
         }
 
         boolean result = rightAnswer.equals(answer);
-
 
         return RadTaskResult.builder()
                 .result(result)

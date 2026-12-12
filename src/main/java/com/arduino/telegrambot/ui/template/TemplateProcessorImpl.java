@@ -8,6 +8,9 @@ import com.arduino.telegrambot.feature.anki.parser.TelegramLatexParser;
 import com.arduino.telegrambot.feature.anki.util.AnkiUtility;
 import com.arduino.telegrambot.feature.duocards.sentence.model.AnswerCheckResult;
 import com.arduino.telegrambot.feature.duocards.sentence.model.GeneratedExample;
+import com.arduino.telegrambot.feature.physik.enummeration.Section;
+import com.arduino.telegrambot.feature.physik.enummeration.TaskLevel;
+import com.arduino.telegrambot.feature.physik.filter.model.TaskFilter;
 import com.arduino.telegrambot.feature.physik.model.SectionProgress;
 import com.arduino.telegrambot.model.DailyStrikeInfo;
 import com.arduino.telegrambot.model.DailyTaskInfo;
@@ -30,9 +33,11 @@ public class TemplateProcessorImpl implements TemplateProcessor {
     public String processGreetingsTemplate(String firstname, String lastname, List<DailyTaskInfo> dailyTaskInfoList, List<DailyStrikeInfo> strikeInfoList, int completedPhysicsTaskCount, int physicsTaskGoalValue, int completedDuoCardsSentenceTaskCount, int duoCardsSentenceTaskGoalValue, int actualStrikeValue, int bestStrikeValue) {
 
         for (DailyTaskInfo dailyTaskInfo : dailyTaskInfoList) {
-            switch (dailyTaskInfo.getTaskType()){
-                case PHYSICS -> dailyTaskInfo.setTaskDescription(String.format(dailyTaskInfo.getTaskDescription(), completedPhysicsTaskCount, physicsTaskGoalValue));
-                case DUO_CARDS_SENTENCE -> dailyTaskInfo.setTaskDescription(String.format(dailyTaskInfo.getTaskDescription(), completedDuoCardsSentenceTaskCount, duoCardsSentenceTaskGoalValue));
+            switch (dailyTaskInfo.getTaskType()) {
+                case PHYSICS ->
+                        dailyTaskInfo.setTaskDescription(String.format(dailyTaskInfo.getTaskDescription(), completedPhysicsTaskCount, physicsTaskGoalValue));
+                case DUO_CARDS_SENTENCE ->
+                        dailyTaskInfo.setTaskDescription(String.format(dailyTaskInfo.getTaskDescription(), completedDuoCardsSentenceTaskCount, duoCardsSentenceTaskGoalValue));
             }
         }
 
@@ -453,4 +458,26 @@ public class TemplateProcessorImpl implements TemplateProcessor {
         return engine.process("success_save_media", context);
     }
 
+
+    @Override
+    public String processTaskFilterTemplate(TaskFilter filter) {
+
+        var context = new Context();
+
+        context.setVariable("classNumbers", filter.classNumbers().stream().sorted().toList());
+        context.setVariable("sections", filter.sections().stream().sorted()
+                .map(Section::getRussianName).toList());
+        context.setVariable("taskLevels", filter.taskLevels().stream().sorted()
+                .map(TaskLevel::name).toList());
+        context.setVariable("titles", filter.titles().stream().sorted().toList());
+        context.setVariable("excludeCompleted", filter.excludeCompleted());
+        context.setVariable("filterEmpty",
+                filter.classNumbers().isEmpty()
+                        && filter.sections().isEmpty()
+                        && filter.taskLevels().isEmpty()
+                        && filter.titles().isEmpty()
+                        && !filter.excludeCompleted());
+
+        return engine.process("./phys/task_filter", context);
+    }
 }

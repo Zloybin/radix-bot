@@ -18,6 +18,8 @@ repositories {
 
 dependencies {
 
+    implementation 'com.github.ben-manes.caffeine:caffeine'
+
     implementation 'org.jsoup:jsoup:1.17.2'
 
     //AI

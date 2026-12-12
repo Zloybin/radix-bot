@@ -1,9 +1,12 @@
 package com.arduino.telegrambot.builder.keyboard;
 
 import com.arduino.telegrambot.entity.Task;
+import com.arduino.telegrambot.feature.physik.enummeration.Section;
+import com.arduino.telegrambot.feature.physik.enummeration.TaskLevel;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
 
 import java.util.List;
+import java.util.Set;
 
 
 public interface KeyboardBuilder {
@@ -66,4 +69,15 @@ public interface KeyboardBuilder {
     InlineKeyboardMarkup buildBackToAdminMenu();
 
     InlineKeyboardMarkup buildAdditionalTaskMenuKeyboard(List<Task> additionalTaskList);
+
+    InlineKeyboardMarkup buildPhysTaskFilterMainMenu(boolean isCompletedExcluded);
+
+    InlineKeyboardMarkup buildSectionOptionMenu(Set<Section> activeSectionSet);
+    InlineKeyboardMarkup buildClassNumberOptionMenu(Set<Integer> allClassNumberSet, Set<Integer> activeClassNumberSet);
+
+    InlineKeyboardMarkup buildTaskLevelOptionMenu(Set<TaskLevel> taskLevels);
+
+    InlineKeyboardMarkup buildTitleOptionMenu(Set<String> allTitles, Set<String> activeTitles);
+
+
 }

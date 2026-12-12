@@ -5,11 +5,11 @@ import com.arduino.telegrambot.feature.anki.model.AnkiMenuDeckInfo;
 import com.arduino.telegrambot.feature.anki.model.raw.AnkiDeckStats;
 import com.arduino.telegrambot.feature.duocards.sentence.model.AnswerCheckResult;
 import com.arduino.telegrambot.feature.duocards.sentence.model.GeneratedExample;
+import com.arduino.telegrambot.feature.physik.filter.model.TaskFilter;
 import com.arduino.telegrambot.feature.physik.model.SectionProgress;
 import com.arduino.telegrambot.model.DailyStrikeInfo;
 import com.arduino.telegrambot.model.DailyTaskInfo;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -59,4 +59,6 @@ public interface TemplateProcessor {
     String processAdminMenuTemplate();
 
     String processSuccessSaveMediaMessage(String fileId, String key);
+
+    String processTaskFilterTemplate(TaskFilter filter);
 }

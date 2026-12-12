@@ -1,0 +1,65 @@
+<table bordered striped compact>
+    <tr>
+        <th colspan="2" align="center">🔎 Фильтр задач</th>
+    </tr>
+
+    <!-- Класс -->
+    <tr>
+        <td>🏫 Класс</td>
+        <td>
+            <b th:if="${#lists.isEmpty(classNumbers)}">-</b>
+            <b th:unless="${#lists.isEmpty(classNumbers)}"
+               th:text="${#strings.listJoin(classNumbers, ', ')}">7, 8</b>
+        </td>
+    </tr>
+
+    <!-- Раздел -->
+    <tr>
+        <td>📚 Раздел</td>
+        <td>
+            <b th:if="${#lists.isEmpty(sections)}">-</b>
+            <b th:unless="${#lists.isEmpty(sections)}"
+               th:text="${#strings.listJoin(sections, ', ')}">Тепловые явления</b>
+        </td>
+    </tr>
+
+    <!-- Уровень -->
+    <tr>
+        <td>🎚 Уровень</td>
+        <td>
+            <b th:if="${#lists.isEmpty(taskLevels)}">-</b>
+            <b th:unless="${#lists.isEmpty(taskLevels)}"
+               th:text="${#strings.listJoin(taskLevels, ', ')}">EASY</b>
+        </td>
+    </tr>
+
+    <!-- Название -->
+    <tr>
+        <td>🔤 Название</td>
+        <td>
+            <b th:if="${#lists.isEmpty(titles)}">-</b>
+            <th:block th:unless="${#lists.isEmpty(titles)}">
+                <th:block th:each="title, stat : ${titles}">
+                    <b th:text="|«${title}»|">«СР №1»</b><th:block th:unless="${stat.last}">, </th:block>
+                </th:block>
+            </th:block>
+        </td>
+    </tr>
+
+    <!-- Пройденные задачи -->
+    <tr>
+        <td>✅ Пройденные</td>
+        <td>
+            <b th:text="${excludeCompleted} ? '🙈 скрыты' : '👀 показаны'">🙈 скрыты</b>
+        </td>
+    </tr>
+</table>
+
+<hr/>
+
+<th:block th:if="${filterEmpty}">
+    Ничего не выбрано: показываются все задачи.
+</th:block>
+<th:block th:unless="${filterEmpty}">
+    Разные пункты работают вместе (и), значения внутри одного пункта (или).
+</th:block>

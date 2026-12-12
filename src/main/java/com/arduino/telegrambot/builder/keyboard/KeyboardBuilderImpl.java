@@ -4,13 +4,17 @@ import com.arduino.telegrambot.builder.button.ButtonBuilder;
 import com.arduino.telegrambot.builder.button.procesor.ButtonProcessor;
 import com.arduino.telegrambot.entity.Task;
 import com.arduino.telegrambot.feature.anki.enummeration.AnkiAnswer;
+import com.arduino.telegrambot.feature.physik.enummeration.Section;
+import com.arduino.telegrambot.feature.physik.enummeration.TaskLevel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardButton;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
 
 @Component
 public class KeyboardBuilderImpl implements KeyboardBuilder {
@@ -93,14 +97,14 @@ public class KeyboardBuilderImpl implements KeyboardBuilder {
         for (int i = 0; i < decks.size(); i++) {
             var deckName = decks.get(i);
             var deckNameButton = buttonBuilder.buildDeckNameButton(deckName);
-            if(i % 2 == 0) {
+            if (i % 2 == 0) {
                 row1.add(deckNameButton);
-            }else {
+            } else {
                 row2.add(deckNameButton);
             }
         }
-            rows.add(row1);
-            rows.add(row2);
+        rows.add(row1);
+        rows.add(row2);
 
         var ankiMenu = buttonBuilder.buildMainMenuButton();
         var backToAnkiStartMenu = buttonProcessor.renameButton(ankiMenu, "⬅️ Назад");
@@ -130,9 +134,9 @@ public class KeyboardBuilderImpl implements KeyboardBuilder {
             for (AnkiAnswer ankiAnswer : AnkiAnswer.values()) {
                 if (ankiAnswer.getIndex() == buttonIndex) {
                     List<InlineKeyboardButton> row;
-                    if(buttonIndex <= 2){
+                    if (buttonIndex <= 2) {
                         row = row2;
-                    }else{
+                    } else {
                         row = row3;
                     }
                     answerButton = buttonBuilder.buildAnkiOptionAnswerButton(ankiAnswer);
@@ -164,9 +168,9 @@ public class KeyboardBuilderImpl implements KeyboardBuilder {
             for (AnkiAnswer ankiAnswer : AnkiAnswer.values()) {
                 if (ankiAnswer.getIndex() == buttonIndex) {
                     List<InlineKeyboardButton> row;
-                    if(buttonIndex <= 2){
+                    if (buttonIndex <= 2) {
                         row = row2;
-                    }else{
+                    } else {
                         row = row3;
                     }
                     answerButton = buttonBuilder.buildAnswerOptionDuoCardsButton(ankiAnswer);
@@ -466,6 +470,138 @@ public class KeyboardBuilderImpl implements KeyboardBuilder {
         row.add(backToMainMenu);
 
         rows.add(row);
+        return new InlineKeyboardMarkup(rows);
+    }
+
+    @Override
+    public InlineKeyboardMarkup buildPhysTaskFilterMainMenu(boolean isCompletedExcluded) {
+        var isCompletedExcludedButton  = buttonBuilder.buildIsCompletedExcludedButton(isCompletedExcluded);
+        var row1 = new ArrayList<InlineKeyboardButton>();
+        row1.add(isCompletedExcludedButton);
+
+        var filterClassButton = buttonBuilder.buildFilterClassButton();
+        var row2 = new ArrayList<InlineKeyboardButton>();
+        row2.add(filterClassButton);
+
+        var filterSectionButton = buttonBuilder.buildFilterSectionButton();
+        var row3 = new ArrayList<InlineKeyboardButton>();
+        row3.add(filterSectionButton);
+
+        var filterTitleButton = buttonBuilder.buildFilterTitleButton();
+        var row4 = new ArrayList<InlineKeyboardButton>();
+        row4.add(filterTitleButton);
+
+        var filterTaskLevelButton = buttonBuilder.buildFilterTaskLevelButton();
+        var row5 = new ArrayList<InlineKeyboardButton>();
+        row5.add(filterTaskLevelButton);
+
+        var resetFilterSettingButton = buttonBuilder.buildResetFilterSettingButton();
+        var row6 = new ArrayList<InlineKeyboardButton>();
+        row6.add(resetFilterSettingButton);
+
+        var applyFilterSettingButton = buttonBuilder.buildApplyFilterSettingButton();
+        var cancelFilterSettingButton = buttonBuilder.buildCancelFilterSettingButton();
+
+        var row7 = new ArrayList<InlineKeyboardButton>();
+        row7.add(applyFilterSettingButton);
+        row7.add(cancelFilterSettingButton);
+
+        var rows = new ArrayList<List<InlineKeyboardButton>>();
+        rows.add(row1);
+        rows.add(row2);
+        rows.add(row3);
+        rows.add(row4);
+        rows.add(row5);
+        rows.add(row6);
+        rows.add(row7);
+        return new InlineKeyboardMarkup(rows);
+    }
+
+    @Override
+    public InlineKeyboardMarkup buildSectionOptionMenu(Set<Section> activeSectionSet) {
+        var rows = new ArrayList<List<InlineKeyboardButton>>();
+
+
+        Arrays.stream(Section.values()).forEach(section -> {
+            var row = new ArrayList<InlineKeyboardButton>();
+            boolean isChoiced = activeSectionSet.contains(section);
+            var button = buttonBuilder.buildOptionSectionButton(section, isChoiced);
+            row.add(button);
+            rows.add(row);
+        });
+
+
+        var filterButton = buttonBuilder.buildFilterButton();
+        var backButton = buttonProcessor.renameButton(filterButton, "🔙 Назад");
+        var row = new ArrayList<InlineKeyboardButton>();
+        row.add(backButton);
+        rows.add(row);
+        return new InlineKeyboardMarkup(rows);
+    }
+
+    @Override
+    public InlineKeyboardMarkup buildClassNumberOptionMenu(Set<Integer> allClassNumberSet, Set<Integer> activeClassNumberSet) {
+        var rows = new ArrayList<List<InlineKeyboardButton>>();
+
+
+        allClassNumberSet.stream().forEach(classNumber -> {
+            var row = new ArrayList<InlineKeyboardButton>();
+            boolean isChoiced = activeClassNumberSet.contains(classNumber);
+            var button = buttonBuilder.buildOptionClassNumberButton(classNumber, isChoiced);
+            row.add(button);
+            rows.add(row);
+        });
+
+        var filterButton = buttonBuilder.buildFilterButton();
+        var backButton = buttonProcessor.renameButton(filterButton, "🔙 Назад");
+        var row = new ArrayList<InlineKeyboardButton>();
+        row.add(backButton);
+        rows.add(row);
+
+        return new InlineKeyboardMarkup(rows);
+    }
+
+    @Override
+    public InlineKeyboardMarkup buildTaskLevelOptionMenu(Set<TaskLevel> activeTaskLevels) {
+        var rows = new ArrayList<List<InlineKeyboardButton>>();
+
+
+        Arrays.stream(TaskLevel.values()).forEach(taskLevel -> {
+            var row = new ArrayList<InlineKeyboardButton>();
+            boolean isChoiced = activeTaskLevels.contains(taskLevel);
+            var button = buttonBuilder.buildOptionTaskLevelButton(taskLevel, isChoiced);
+            row.add(button);
+            rows.add(row);
+        });
+
+        var filterButton = buttonBuilder.buildFilterButton();
+        var backButton = buttonProcessor.renameButton(filterButton, "🔙 Назад");
+        var row = new ArrayList<InlineKeyboardButton>();
+        row.add(backButton);
+        rows.add(row);
+
+        return new InlineKeyboardMarkup(rows);
+    }
+
+    @Override
+    public InlineKeyboardMarkup buildTitleOptionMenu(Set<String> allTitles, Set<String> activeTitles) {
+        var rows = new ArrayList<List<InlineKeyboardButton>>();
+
+
+        allTitles.stream().forEach(title -> {
+            var row = new ArrayList<InlineKeyboardButton>();
+            boolean isChoiced = activeTitles.contains(title);
+            var button = buttonBuilder.buildOptionTitleButton(title, isChoiced);
+            row.add(button);
+            rows.add(row);
+        });
+
+        var filterButton = buttonBuilder.buildFilterButton();
+        var backButton = buttonProcessor.renameButton(filterButton, "🔙 Назад");
+        var row = new ArrayList<InlineKeyboardButton>();
+        row.add(backButton);
+        rows.add(row);
+
         return new InlineKeyboardMarkup(rows);
     }
 

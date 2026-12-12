@@ -2,6 +2,11 @@ package com.arduino.telegrambot.feature.physik.handler;
 
 import com.arduino.telegrambot.builder.keyboard.KeyboardBuilder;
 import com.arduino.telegrambot.enummeration.UserState;
+import com.arduino.telegrambot.feature.physik.entity.PhysicsTask;
+import com.arduino.telegrambot.feature.physik.filter.model.TaskFilter;
+import com.arduino.telegrambot.feature.physik.filter.service.FilterDraftService;
+import com.arduino.telegrambot.feature.physik.filter.service.UserFilterService;
+import com.arduino.telegrambot.feature.physik.filter.spec.TaskSpec;
 import com.arduino.telegrambot.feature.physik.service.PhysicsTaskService;
 import com.arduino.telegrambot.handler.UpdateHandler;
 import com.arduino.telegrambot.model.UserRequest;
@@ -9,6 +14,11 @@ import com.arduino.telegrambot.telegram.TelegramService;
 import com.arduino.telegrambot.service.UserService;
 import com.arduino.telegrambot.ui.template.TemplateProcessor;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -34,6 +44,10 @@ public class PhysTaskHandler implements UpdateHandler {
     @Autowired
     private KeyboardBuilder keyboardBuilder;
 
+    @Autowired
+    private UserFilterService userFilterService;
+
+
     @Override
     public boolean isApplicable(UserRequest userRequest) {
         return handlerCallback.equals(userRequest.getHandler());
@@ -42,21 +56,15 @@ public class PhysTaskHandler implements UpdateHandler {
     @Override
     public void handle(UserRequest userRequest) {
 
+        Long userId = userRequest.getChatId();
+        var user = userService.findById(userId);
+
         long randomTaskId;
 
-        var user = userService.findById(userRequest.getChatId());
-
-
         if (user.getPhysTaskId() == 0) {
-            if (user.isExcluded()) {
-                List<Long> completedTaskIds = new ArrayList<>();
-                user.getResults().stream().map(result -> result.getPhysicsTask().getId()).distinct().forEach(completedTaskIds::add);
-                randomTaskId = physicsTaskService.getRandomPhysTaskId(completedTaskIds);
-                user.setPhysTaskId(randomTaskId);
-            } else {
-                randomTaskId = physicsTaskService.getRandomPhysTaskId();
-                user.setPhysTaskId(randomTaskId);
-            }
+
+            var taskFilter = userFilterService.load(userId);
+            randomTaskId = physicsTaskService.findRandomFilteredById(userId, taskFilter).getId();
 
         } else {
             randomTaskId = user.getPhysTaskId();
@@ -64,7 +72,6 @@ public class PhysTaskHandler implements UpdateHandler {
 
         user.setState(UserState.FREE);
         userService.save(user);
-
 
         var physTask = physicsTaskService.findById(randomTaskId);
 
@@ -80,7 +87,7 @@ public class PhysTaskHandler implements UpdateHandler {
 
         var keyboard = keyboardBuilder.buildPhysTaskCardMenu();
 
-        telegramService.editRichMessage(userRequest.getChatId(), userRequest.getMessageId(), keyboard, text);
+        telegramService.editRichMessage(userId, userRequest.getMessageId(), keyboard, text);
 
     }
 }

@@ -1,6 +1,9 @@
 package com.arduino.telegrambot.feature.physik.handler;
 
 import com.arduino.telegrambot.builder.keyboard.KeyboardBuilder;
+import com.arduino.telegrambot.feature.physik.entity.PhysicsTask;
+import com.arduino.telegrambot.feature.physik.filter.model.TaskFilter;
+import com.arduino.telegrambot.feature.physik.filter.service.UserFilterService;
 import com.arduino.telegrambot.feature.physik.service.PhysicsTaskService;
 import com.arduino.telegrambot.handler.UpdateHandler;
 import com.arduino.telegrambot.model.UserRequest;
@@ -31,6 +34,9 @@ public class CancelPhysTaskHandler implements UpdateHandler {
     @Autowired
     private PhysicsTaskService physicsTaskService;
 
+    @Autowired
+    private UserFilterService userFilterService;
+
     @Override
     public boolean isApplicable(UserRequest userRequest) {
         return "cancelPhysTask".equals(userRequest.getHandler());
@@ -42,23 +48,11 @@ public class CancelPhysTaskHandler implements UpdateHandler {
         long randomTaskId;
         var user = userService.findById(userRequest.getChatId());
 
-        if (user.isExcluded()) {
-            List<Long> completedTaskIds = new ArrayList<>();
-            user.getResults().stream()
-                    .map(result -> result.getPhysicsTask().getId())
-                    .distinct()
-                    .forEach(completedTaskIds::add);
+        var taskFilter = userFilterService.load(user.getId());
+        var physTask = physicsTaskService.findRandomFilteredById(user.getId(), taskFilter);
 
-            randomTaskId = physicsTaskService.getRandomPhysTaskId(completedTaskIds);
-
-        } else {
-            randomTaskId = physicsTaskService.getRandomPhysTaskId();
-        }
-
-        user.setPhysTaskId(randomTaskId);
+        user.setPhysTaskId(physTask.getId());
         userService.save(user);
-
-        var physTask = physicsTaskService.findById(randomTaskId);
 
         var section = physTask.getSection().getRussianName();
         var title = physTask.getTitle();

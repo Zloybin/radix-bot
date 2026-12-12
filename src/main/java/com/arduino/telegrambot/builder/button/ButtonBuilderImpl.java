@@ -4,6 +4,8 @@ import com.arduino.telegrambot.entity.Callback;
 import com.arduino.telegrambot.entity.Task;
 import com.arduino.telegrambot.enummeration.TaskType;
 import com.arduino.telegrambot.feature.anki.enummeration.AnkiAnswer;
+import com.arduino.telegrambot.feature.physik.enummeration.Section;
+import com.arduino.telegrambot.feature.physik.enummeration.TaskLevel;
 import com.arduino.telegrambot.service.CallbackService;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -320,6 +322,107 @@ public class ButtonBuilderImpl implements ButtonBuilder {
         var hash = getHashWithRequest(handler, request);
         var button = new InlineKeyboardButton();
         button.setText(buttonText);
+        button.setCallbackData(String.valueOf(hash));
+        return button;
+    }
+
+    @Override
+    public InlineKeyboardButton buildFilterSectionButton() {
+        var hash = getHashWithoutRequest("filterSectionOptions");
+        var button = new InlineKeyboardButton();
+        button.setText("Раздел");
+        button.setCallbackData(String.valueOf(hash));
+        return button;
+    }
+
+    @Override
+    public InlineKeyboardButton buildFilterTitleButton() {
+        var hash = getHashWithoutRequest("filterTitleOptions");
+        var button = new InlineKeyboardButton();
+        button.setText("Тема");
+        button.setCallbackData(String.valueOf(hash));
+        return button;
+    }
+
+    @Override
+    public InlineKeyboardButton buildOptionSectionButton(Section section, boolean isChoiced) {
+        var buttonText = isChoiced ? section.getRussianName() + "✅" : section.getRussianName();
+        return buildButtonWithRequest("filterSectionChoice", buttonText, section.name());
+    }
+
+    @Override
+    public InlineKeyboardButton buildOptionClassNumberButton(int classNumber, boolean isChoiced) {
+        var buttonText = classNumber + " класс";
+
+        if(isChoiced){
+            buttonText = buttonText + " ✅";
+        }
+
+        return buildButtonWithRequest("filterClassNumberChoice", buttonText, String.valueOf(classNumber));
+    }
+
+    @Override
+    public InlineKeyboardButton buildOptionTaskLevelButton(TaskLevel taskLevel, boolean isChoiced) {
+        var  buttonText = taskLevel.getTitle();
+        if(isChoiced){
+            buttonText = buttonText + " ✅";
+        }
+
+        return buildButtonWithRequest("filterTaskLevelChoice", buttonText, taskLevel.name());
+    }
+
+    @Override
+    public InlineKeyboardButton buildOptionTitleButton(String title, boolean isChoiced) {
+        var  buttonText = title;
+        if(isChoiced){
+            buttonText = buttonText + " ✅";
+        }
+
+        return buildButtonWithRequest("filterTitleChoice", buttonText, title);
+    }
+
+    @Override
+    public InlineKeyboardButton buildIsCompletedExcludedButton(boolean isCompletedExcluded) {
+        var  buttonText = "Искл. пройденные";
+        if(isCompletedExcluded){
+            buttonText = buttonText + " ✅";
+        }else{
+            buttonText = buttonText + " ☑️";
+        }
+
+        return buildButtonWithoutRequest("filterExcludeCompleted", buttonText);
+    }
+
+    @Override
+    public InlineKeyboardButton buildApplyFilterSettingButton() {
+        return buildButtonWithoutRequest("applyFilterSetting", "Применить");
+    }
+
+    @Override
+    public InlineKeyboardButton buildCancelFilterSettingButton() {
+        return buildButtonWithoutRequest("cancelFilterSetting", "Не применять");
+    }
+
+    @Override
+    public InlineKeyboardButton buildResetFilterSettingButton() {
+        return buildButtonWithoutRequest("resetFilterSetting", "Сбросить");
+    }
+
+
+    @Override
+    public InlineKeyboardButton buildFilterTaskLevelButton() {
+        var hash = getHashWithoutRequest("filterTaskLevelOptions");
+        var button = new InlineKeyboardButton();
+        button.setText("Уровень сложности");
+        button.setCallbackData(String.valueOf(hash));
+        return button;
+    }
+
+    @Override
+    public InlineKeyboardButton buildFilterClassButton() {
+        var hash = getHashWithoutRequest("filterClassNumberOptions");
+        var button = new InlineKeyboardButton();
+        button.setText("Класс");
         button.setCallbackData(String.valueOf(hash));
         return button;
     }

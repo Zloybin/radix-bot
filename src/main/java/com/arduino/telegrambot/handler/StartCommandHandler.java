@@ -9,6 +9,13 @@ import com.arduino.telegrambot.feature.duocards.sentence.entity.DuoCardsSentence
 import com.arduino.telegrambot.feature.duocards.sentence.entity.DuoCardsSentenceDailyInfoId;
 import com.arduino.telegrambot.feature.duocards.sentence.service.DuoCardsSentenceDailyInfoService;
 import com.arduino.telegrambot.feature.duocards.web.service.DuoCardsService;
+import com.arduino.telegrambot.feature.physik.entity.PhysicsTask;
+import com.arduino.telegrambot.feature.physik.enummeration.Section;
+import com.arduino.telegrambot.feature.physik.filter.model.TaskFilter;
+import com.arduino.telegrambot.feature.physik.filter.service.FilterDraftService;
+import com.arduino.telegrambot.feature.physik.filter.service.UserFilterService;
+import com.arduino.telegrambot.feature.physik.filter.spec.TaskSpec;
+import com.arduino.telegrambot.feature.physik.repository.PhysicsTaskRepository;
 import com.arduino.telegrambot.feature.physik.service.PhysicsTaskService;
 import com.arduino.telegrambot.feature.physik.service.ResultService;
 import com.arduino.telegrambot.feature.physik.util.PhysicsTaskSettingValueUtil;
@@ -22,6 +29,10 @@ import com.arduino.telegrambot.service.UserService;
 import com.arduino.telegrambot.ui.template.TemplateProcessor;
 import com.arduino.telegrambot.update.TaskStatusService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
 import java.time.DayOfWeek;
@@ -74,6 +85,19 @@ public class StartCommandHandler implements UpdateHandler {
     @Autowired
     private DuoCardsService duoCardsService;
 
+    @Autowired
+    private UserFilterService userFilterService;
+
+    @Autowired
+    private FilterDraftService filterDraftService;
+
+    @Autowired
+    private PhysicsTaskRepository physicsTaskRepository;
+
+
+
+
+
     @Override
     public boolean isApplicable(UserRequest userRequest) {
         return handlerCallbacks.contains(userRequest.getHandler());
@@ -109,11 +133,28 @@ public class StartCommandHandler implements UpdateHandler {
         int actualStrikeValue = strikeCalculationService.getActualStrikeValue(user.getId());
         int updatedBestStrikeValue = getUpdatedBestStrikeValue(user, actualStrikeValue);
 
+        TaskFilter taskFilter = new TaskFilter(Set.of(7), Set.of(), Set.of(), Set.of(), false);
+
+        Pageable pageable = PageRequest.of(0, 20,
+                Sort.by("classNumber", "section", "id"));
+
+        Page<PhysicsTask> all = physicsTaskRepository.findAll(TaskSpec.by(taskFilter, user.getId()), pageable);
+        all.get().forEach(physicsTask -> {
+            System.out.println(physicsTask.getId() + " " + physicsTask.getClassNumber());
+        });
+
         User savedUser = userService.save(user);
 
         var text = templateProcessor.processGreetingsTemplate(firstname, lastname, dailyTaskInfoList, strikeInfoList, completedPhysicsTaskCount, physicsTaskGoalValue, duoCardsSentenceDailyInfo.getCompletedDuoCardsSentenceTaskCount(), duoCardsSentenceDailyInfo.getDuoCardsSentenceGoal(), actualStrikeValue, updatedBestStrikeValue);
         var keyboard = keyboardBuilder.buildMainMenu();
 //        var media = telegramMediaService.findByKey("header");
+
+        TaskFilter load = filterDraftService.get(userRequest.getChatId());
+        System.out.println(load);
+        filterDraftService.update(user.getId(), f -> f.toggleClassNumbers(8));
+        filterDraftService.update(user.getId(), f -> f.toggleSection(Section.FORCES));
+        TaskFilter updatedLoad = filterDraftService.get(userRequest.getChatId());
+        System.out.println(updatedLoad);
 
         if ("/start".equals(userRequest.getHandler())) {
             user.setState(UserState.FREE);

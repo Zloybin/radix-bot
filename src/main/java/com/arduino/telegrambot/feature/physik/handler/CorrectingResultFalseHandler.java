@@ -1,6 +1,7 @@
 package com.arduino.telegrambot.feature.physik.handler;
 
 import com.arduino.telegrambot.builder.keyboard.KeyboardBuilder;
+import com.arduino.telegrambot.enummeration.UserState;
 import com.arduino.telegrambot.feature.physik.service.PhysicsTaskService;
 import com.arduino.telegrambot.handler.UpdateHandler;
 import com.arduino.telegrambot.model.UserRequest;
@@ -55,6 +56,7 @@ public class CorrectingResultFalseHandler implements UpdateHandler {
             System.out.println(String.format("Результат с id: %s был изменен на значение: false", result.getId()));
         });
 
+        user.setState(UserState.FREE);
         user.setPhysTaskId(0L);
         user.setMessageId(0L);
         userService.save(user);

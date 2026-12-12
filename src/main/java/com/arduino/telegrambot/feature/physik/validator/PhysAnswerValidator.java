@@ -18,9 +18,7 @@ public class PhysAnswerValidator {
     private final PhysicsTaskRepository physTaskRepository;
 
     public Result validatePhysAnswer(User user, String answer) {
-        System.out.println(user.getPhysTaskId());
         var task = physTaskRepository.findById(user.getPhysTaskId()).get();
-        System.out.println(task);
         var rightAnswer = task.getAnswer();
 
         return Result.builder()

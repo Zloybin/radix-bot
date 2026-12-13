@@ -65,12 +65,14 @@ public class PhysTaskHandler implements UpdateHandler {
 
             var taskFilter = userFilterService.load(userId);
             randomTaskId = physicsTaskService.findRandomFilteredById(userId, taskFilter).getId();
+            user.setPhysTaskId(randomTaskId);
 
         } else {
             randomTaskId = user.getPhysTaskId();
         }
 
         user.setState(UserState.FREE);
+
         userService.save(user);
 
         var physTask = physicsTaskService.findById(randomTaskId);

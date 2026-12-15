@@ -35,7 +35,7 @@ public interface ButtonBuilder {
 
     InlineKeyboardButton buildCancelPhysAnswerButton();
 
-    InlineKeyboardButton buildOpenBookButton();
+    InlineKeyboardButton buildOpenBookButton(String bookLink);
 
     InlineKeyboardButton buildCorrectingResultTrueButton();
 

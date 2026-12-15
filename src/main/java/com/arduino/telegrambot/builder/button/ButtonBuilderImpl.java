@@ -95,10 +95,10 @@ public class ButtonBuilderImpl implements ButtonBuilder {
     }
 
     @Override
-    public InlineKeyboardButton buildOpenBookButton() {
+    public InlineKeyboardButton buildOpenBookButton(String bookLink) {
         var button = new InlineKeyboardButton();
         button.setText("\uD83D\uDCD6");
-        button.setUrl("https://drive.google.com/file/d/1xJ_ywA8fZktF9U_N-iDKmL5wavw-GlDV/view?usp=sharing");
+        button.setUrl(bookLink);
         return button;
     }
 

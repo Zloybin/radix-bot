@@ -700,7 +700,7 @@ public class KeyboardBuilderImpl implements KeyboardBuilder {
     public InlineKeyboardMarkup buildPhysTaskCardMenu(String bookLink) {
         var accept = buttonBuilder.buildGiveAnswerPhysButton();
         var cancel = buttonBuilder.buildCancelPhysTaskButton();
-        var openSource = buttonBuilder.buildOpenBookButton();
+        var openSource = buttonBuilder.buildOpenBookButton(bookLink);
         var back = buttonBuilder.buildPhysTaskMenuButton();
 
         var renamedBack = buttonProcessor.renameButton(back, "⬅\uFE0F Назад");

@@ -20,9 +20,6 @@ import java.util.List;
 @Component
 public class AnkiMenuHandler implements UpdateHandler {
 
-    public static final DayOfWeek MONDAY = DayOfWeek.MONDAY;
-    public static final DayOfWeek SUNDAY = DayOfWeek.SUNDAY;
-
     @Autowired
     private TelegramService telegramService;
 

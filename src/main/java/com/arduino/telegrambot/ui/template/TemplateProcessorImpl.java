@@ -135,7 +135,8 @@ public class TemplateProcessorImpl implements TemplateProcessor {
         context.setVariable("taskLevel", taskLevel);
         context.setVariable("taskText", taskText);
         context.setVariable("pageNumber", pageNumber);
-        context.setVariable("aiAnswer", aiAnswer);
+        String parsedAiAnswer = TelegramLatexParser.parse(aiAnswer);
+        context.setVariable("aiAnswer", parsedAiAnswer);
         context.setVariable("userAnswer", userAnswer);
         context.setVariable("rightAnswer", rightAnswer);
         context.setVariable("section", section);

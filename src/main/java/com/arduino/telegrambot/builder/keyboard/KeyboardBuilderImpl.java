@@ -697,7 +697,7 @@ public class KeyboardBuilderImpl implements KeyboardBuilder {
     }
 
     @Override
-    public InlineKeyboardMarkup buildPhysTaskCardMenu() {
+    public InlineKeyboardMarkup buildPhysTaskCardMenu(String bookLink) {
         var accept = buttonBuilder.buildGiveAnswerPhysButton();
         var cancel = buttonBuilder.buildCancelPhysTaskButton();
         var openSource = buttonBuilder.buildOpenBookButton();

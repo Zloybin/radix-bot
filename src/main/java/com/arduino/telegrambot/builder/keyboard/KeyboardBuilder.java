@@ -23,7 +23,7 @@ public interface KeyboardBuilder {
     InlineKeyboardMarkup buildWaitingForAnswerMenu();
     InlineKeyboardMarkup buildBackToPhysTaskMenuFromStatistic();
 
-    InlineKeyboardMarkup buildPhysTaskCardMenu();
+    InlineKeyboardMarkup buildPhysTaskCardMenu(String bookLink);
     InlineKeyboardMarkup buildCompletedPhysTaskWithCorrectMenu();
     InlineKeyboardMarkup buildCompletedPhysTaskWithCorrectMenuWithoutAi();
     InlineKeyboardMarkup buildCompletedPhysTaskMenu();
@@ -40,11 +40,6 @@ public interface KeyboardBuilder {
     InlineKeyboardMarkup buildAnkiShowAnswerDuoCardsKeyboard(String word);
     InlineKeyboardMarkup buildAnkiAnswerDuoCardsKeyboard(List<Integer> buttons, String word);
     InlineKeyboardMarkup buildBackToDuoCardsMenuKeyboard();
-
-
-
-
-
 
     InlineKeyboardMarkup buildAppsInfoMenu();
 

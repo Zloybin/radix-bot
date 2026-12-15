@@ -61,10 +61,11 @@ public class CancelPhysTaskHandler implements UpdateHandler {
         var taskLevel = physTask.getTaskLevel().getTitle();
         var taskText = physTask.getTaskText();
         var pageNumber = physTask.getPageNumber();
+        var bookLink = physTask.getPageLink();
 
         var text = templateProcessor.processPhysTaskTemplate(section, title, taskNumber, selfTaskNumber, taskLevel, taskText, pageNumber);
 
-        var keyboard = keyboardBuilder.buildPhysTaskCardMenu();
+        var keyboard = keyboardBuilder.buildPhysTaskCardMenu(bookLink);
 
         telegramService.editRichMessage(userRequest.getChatId(), userRequest.getMessageId(), keyboard, text);
     }

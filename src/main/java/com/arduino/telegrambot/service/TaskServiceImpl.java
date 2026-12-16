@@ -23,13 +23,13 @@ public class TaskServiceImpl implements TaskService {
     }
 
     @Override
-    public List<Task> findByRequiredForStrikeAndActive(boolean isRequiredForStrike, boolean isActive) {
-        return taskRepository.findByRequiredForStrikeAndActive(isRequiredForStrike, isActive);
+    public List<Task> findByActive(boolean isActive) {
+        return taskRepository.findByActive(isActive);
     }
 
     @Override
     public List<Task> findByRequiredForStrikeAndActiveWithoutExternalTask(boolean isRequiredForStrike, boolean isActive) {
-        return findByRequiredForStrikeAndActive(isRequiredForStrike, isActive)
+        return taskRepository.findByRequiredForStrikeAndActive(isRequiredForStrike, isActive)
                 .stream().filter(task -> !TaskUtil.EXTERNAL_TASKS.contains(task.getTaskType())).toList();
     }
 }

@@ -9,5 +9,6 @@ import java.util.List;
 @Repository
 public interface TaskRepository extends CrudRepository<Task, Long> {
     Task findByCode(String code);
+    List<Task> findByActive( boolean isActive);
     List<Task> findByRequiredForStrikeAndActive(boolean isRequiredForStrike, boolean isActive);
 }

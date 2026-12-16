@@ -30,7 +30,7 @@ public class StatisticsCalculationServiceImpl implements StatisticsCalculationSe
 
         List<DailyTaskInfo> dailyTaskInfoList = new ArrayList<>();
 
-        var userActiveTaskInfoList = taskService.findByRequiredForStrikeAndActive(true, true);
+        var userActiveTaskInfoList = taskService.findByActive(true);
         for (Task task : userActiveTaskInfoList) {
             var status = taskStatusService.getStatus(user, task.getTaskType(), date);
             var dailyTaskInfo = DailyTaskInfo.builder()

@@ -46,15 +46,12 @@ public class MarkAnkiCardHandler implements UpdateHandler {
         AnkiCurrentCard updatedCurrentCard;
 
         if(ankiService.markCard(cardId, flag).block()){
-            updatedCurrentCard = ankiService.getCurrentCardInfo().block();
+            updatedCurrentCard = ankiService.getCardInfoById(cardId).block();
         }else{
             throw new AnkiConnectException("Не удалось отметить карту флагом.");
         }
 
         var deckStats = ankiService.getAnkiDeckStatistics(updatedCurrentCard.getDeckName()).block();
-
-
-
 
         String text;
         InlineKeyboardMarkup keyboard;
@@ -65,7 +62,6 @@ public class MarkAnkiCardHandler implements UpdateHandler {
             text = templateProcessor.processFrontCardTemplate(updatedCurrentCard, deckStats);
             keyboard = keyboardBuilder.buildAnkiCardKeyboard();
         }
-
 
         telegramService.editRichMessage(userRequest.getChatId(), userRequest.getMessageId(), keyboard, text);
 

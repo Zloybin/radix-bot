@@ -81,10 +81,10 @@ public class AnkiResponseMapperImpl implements AnkiResponseMapper {
     }
 
     private Integer extractFlag(JsonNode cardsInfoResult) {
-        if (cardsInfoResult == null || !cardsInfoResult.isArray() || cardsInfoResult.isEmpty()) {
+        if (cardsInfoResult == null || cardsInfoResult.isArray() || cardsInfoResult.isEmpty()) {
             return 0;
         }
 
-        return cardsInfoResult.get(0).path("flags").asInt(0);
+        return cardsInfoResult.path("flags").asInt(0);
     }
 }

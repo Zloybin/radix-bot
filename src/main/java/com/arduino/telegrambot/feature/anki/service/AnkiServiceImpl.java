@@ -201,9 +201,10 @@ public class AnkiServiceImpl implements AnkiService {
 
     @Override
     public Mono<Boolean> markCard(long cardId, int flag) {
-        return ankiClient.setSpecificValueOfCard(cardId, flag).map(this::parseSetValueResult)
-                .flatMap(success -> ankiClient.reloadCollection()
-                        .thenReturn(success));
+        return ankiClient.setSpecificValueOfCard(cardId, flag)
+                .map(this::parseSetValueResult);
+//                .flatMap(success -> ankiClient.reloadCollection()
+//                        .thenReturn(success));
     }
 
     @Override

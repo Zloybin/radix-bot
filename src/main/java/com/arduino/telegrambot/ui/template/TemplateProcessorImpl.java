@@ -316,6 +316,7 @@ public class TemplateProcessorImpl implements TemplateProcessor {
         context.setVariable("question", parsedQuestion);
         context.setVariable("tags", tags);
         context.setVariable("answer", parsedAnswer);
+
         context.setVariable("flag", flag);
         return engine.process("anki/anki_back", context);
     }

@@ -143,8 +143,9 @@ public class KeyboardBuilderImpl implements KeyboardBuilder {
                 }
             }
         }
+        var reversed = row2.reversed();
         rows.add(row1);
-        rows.add(row2);
+        rows.add(reversed);
 
         return new InlineKeyboardMarkup(rows);
     }

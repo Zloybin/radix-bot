@@ -3,6 +3,7 @@ package com.arduino.telegrambot.handler;
 import com.arduino.telegrambot.builder.keyboard.KeyboardBuilder;
 import com.arduino.telegrambot.entity.User;
 import com.arduino.telegrambot.enummeration.UserState;
+import com.arduino.telegrambot.feature.anki.service.AnkiService;
 import com.arduino.telegrambot.feature.duocards.DuoCardsSentenceUtil;
 import com.arduino.telegrambot.feature.duocards.sentence.entity.DuoCardsSentenceDailyInfo;
 import com.arduino.telegrambot.feature.duocards.sentence.entity.DuoCardsSentenceDailyInfoId;
@@ -61,6 +62,9 @@ public class StartCommandHandler implements UpdateHandler {
     @Autowired
     private PhysicsTaskRepository physicsTaskRepository;
 
+    @Autowired
+    private AnkiService ankiService;
+
 
     @Override
     public boolean isApplicable(UserRequest userRequest) {
@@ -96,16 +100,6 @@ public class StartCommandHandler implements UpdateHandler {
         }
         int actualStrikeValue = strikeCalculationService.getActualStrikeValue(user.getId());
         int updatedBestStrikeValue = getUpdatedBestStrikeValue(user, actualStrikeValue);
-
-        TaskFilter taskFilter = new TaskFilter(Set.of(7), Set.of(), Set.of(), Set.of(), false);
-
-        Pageable pageable = PageRequest.of(0, 20,
-                Sort.by("classNumber", "section", "id"));
-
-        Page<PhysicsTask> all = physicsTaskRepository.findAll(TaskSpec.by(taskFilter, user.getId()), pageable);
-        all.get().forEach(physicsTask -> {
-            System.out.println(physicsTask.getId() + " " + physicsTask.getClassNumber());
-        });
 
         User savedUser = userService.save(user);
 

@@ -121,11 +121,13 @@ public class KeyboardBuilderImpl implements KeyboardBuilder {
 
         var row1 = new ArrayList<InlineKeyboardButton>();
         var row2 = new ArrayList<InlineKeyboardButton>();
-        var row3 = new ArrayList<InlineKeyboardButton>();
 
         var deleteAnkiCardButton = buttonBuilder.buildDeleteAnkiCardButton();
         var markAnkiCardButton = buttonBuilder.buildMarkAnkiCardButton();
+        var markAnkiCardButtonProxy = buttonBuilder.buildMarkAnkiCardButton();
+        var editProxyButton = buttonProcessor.renameButton(markAnkiCardButtonProxy, "✏️");
 
+        row1.add(editProxyButton);
         row1.add(deleteAnkiCardButton);
         row1.add(markAnkiCardButton);
 
@@ -133,21 +135,16 @@ public class KeyboardBuilderImpl implements KeyboardBuilder {
             InlineKeyboardButton answerButton;
             for (AnkiAnswer ankiAnswer : AnkiAnswer.values()) {
                 if (ankiAnswer.getIndex() == buttonIndex) {
-                    List<InlineKeyboardButton> row;
-                    if (buttonIndex <= 2) {
-                        row = row2;
-                    } else {
-                        row = row3;
+                    if (buttonIndex % 2 == 1) {
+                        answerButton = buttonBuilder.buildAnkiOptionAnswerButton(ankiAnswer);
+                        row2.add(answerButton);
                     }
-                    answerButton = buttonBuilder.buildAnkiOptionAnswerButton(ankiAnswer);
-                    row.add(answerButton);
                     break;
                 }
             }
         }
         rows.add(row1);
         rows.add(row2);
-        rows.add(row3);
 
         return new InlineKeyboardMarkup(rows);
     }

@@ -211,9 +211,10 @@ public class TemplateProcessorImpl implements TemplateProcessor {
     }
 
     @Override
-    public String processAnkiUserProfileTemplate(List<AnkiMenuDeckInfo> ankiMenuDeckInfoList) {
+    public String processAnkiUserProfileTemplate(List<AnkiMenuDeckInfo> ankiMenuDeckInfoList, Integer addedCardsCount) {
         Context context = new Context();
         context.setVariable("ankiMenuDeckInfoList", ankiMenuDeckInfoList);
+        context.setVariable("addedCardsCount", addedCardsCount);
         return engine.process("./anki/anki_user_profile", context);
     }
 

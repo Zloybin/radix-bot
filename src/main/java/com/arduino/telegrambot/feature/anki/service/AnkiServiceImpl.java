@@ -225,6 +225,28 @@ public class AnkiServiceImpl implements AnkiService {
         return ankiDeckDailyInfoRepository.findAllByUserAndAnkiDeckDailyInfoId_Date(user, date);
     }
 
+    @Override
+    public Mono<Integer> getAddedCardsCount(int day) {
+        String query = String.format(ADDED_TEMPLATE, day);
+        return ankiClient.findCards(query).map(node -> {
+            if (node.isArray()) {
+                return  node.size();
+            }
+            return 0;
+        });
+    }
+
+    @Override
+    public Mono<Integer> getLearnedNewCardsCountByDeck(String deck) {
+        String query = String.format(INTRODUCED_TEMPLATE, 1) + " " + String.format(DECK_TEMPLATE, deck);
+        return ankiClient.findCards(query).map(node -> {
+            if (node.isArray()) {
+                return  node.size();
+            }
+            return 0;
+        });
+    }
+
 //    ----------
 
     private long toEpochMilli(LocalDate date) {

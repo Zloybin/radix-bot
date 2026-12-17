@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.DayOfWeek;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -66,9 +67,10 @@ public class AnkiMenuHandler implements UpdateHandler {
 
 
         var keyboard = keyboardBuilder.buildAnkiMenu(deckNameList);
+        var addedCardsCount = ankiService.getAddedCardsCount(LocalDate.now().getDayOfWeek().getValue()).block();
 
         var numCardsReviewedToday = ankiService.getNumCardsReviewedToday().block();
-        var text = templateProcessor.processAnkiUserProfileTemplate(ankiMenuDeckInfoList);
+        var text = templateProcessor.processAnkiUserProfileTemplate(ankiMenuDeckInfoList, addedCardsCount);
         telegramService.editRichMessage(userRequest.getChatId(), userRequest.getMessageId(), keyboard, text);
 
     }

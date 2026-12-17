@@ -49,4 +49,6 @@ public interface AnkiService {
     //DuoCards
     Mono<List<Long>> getCardIdsFromDeck(String deckName);
     List<AnkiDeckDailyInfo> findAnkiDeckDailyInfoListUserByDate(User user, LocalDate date);
+    Mono<Integer> getAddedCardsCount(int day);
+    Mono<Integer> getLearnedNewCardsCountByDeck(String deck);
 }

@@ -26,7 +26,7 @@ public interface TemplateProcessor {
     String processPhysUserResultMessageTemplate(boolean result, String rightAnswer, String userAnswer, String section, String title, long taskNumber, int selfNumber, String taskLevel, String taskText, int pageNumber);
     String processRadUserResultMessageTemplate(boolean result, String rightAnswer, String userAnswer, String source, String target, String task);
     String processStatisticTemplate(List<SectionProgress> sectionProgresses);
-    String processAnkiUserProfileTemplate(List<AnkiMenuDeckInfo> ankiMenuDeckInfoList);
+    String processAnkiUserProfileTemplate(List<AnkiMenuDeckInfo> ankiMenuDeckInfoList, Integer addedCardsCount);
     String processDuoCardsUserProfileTemplate();
     String processDecksMenuTemplate(Map<String, Integer> strikesTemplateData);
     String processFrontCardTemplate(AnkiCurrentCard currentCard, AnkiDeckStats ankiDeckStats);

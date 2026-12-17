@@ -183,7 +183,6 @@ public class AnkiServiceImpl implements AnkiService {
         return ankiClient.findNotes(query).map(ankiResponseMapper::toCardIdList).map(List::size);
     }
 
-
     //Management
     @Override
     public Mono<Long> saveNote(Note note) {

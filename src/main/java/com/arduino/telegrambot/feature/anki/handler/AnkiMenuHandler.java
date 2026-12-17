@@ -54,10 +54,12 @@ public class AnkiMenuHandler implements UpdateHandler {
 
             AnkiDeckStats ankiDeckStats = ankiService.getAnkiDeckStatistics(deckName).block();
             int uncompletedCardCount = ankiDeckStats.getLearnCount() + ankiDeckStats.getReviewCount() + ankiDeckStats.getNewCount();
+            var newCardsLearnCount = ankiService.getNewCardsLearnCount(deckName).block();
 
             AnkiMenuDeckInfo ankiMenuDeckInfo = AnkiMenuDeckInfo.builder()
                     .deckName(deckName)
                     .reviewedCardCount(ankiService.getReviewedCardsCount(deckName).block())
+                    .newCardsLearnCount(newCardsLearnCount)
                     .uncompletedCardCount(uncompletedCardCount)
                     .deckStrike(ankiService.    getDeckStrikeValue(deckName).block())
                     .build();

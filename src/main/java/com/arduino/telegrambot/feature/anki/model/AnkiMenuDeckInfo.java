@@ -11,6 +11,7 @@ import lombok.Setter;
 public class AnkiMenuDeckInfo {
     private String deckName;
     private int reviewedCardCount;
+    private int newCardsLearnCount;
     private int uncompletedCardCount;
     private int deckStrike;
 }

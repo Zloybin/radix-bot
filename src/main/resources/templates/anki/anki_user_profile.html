@@ -3,6 +3,7 @@
 <table bordered striped compact>
     <tr>
         <th>Колода</th>
+        <th>Новые</th>
         <th>Пройдено</th>
         <th>Осталось</th>
         <th>Страйк</th>
@@ -11,6 +12,10 @@
     <tr th:each="deck : ${ankiMenuDeckInfoList}">
         <td>
             <b th:text="${deck.deckName}">Java</b>
+        </td>
+
+        <td>
+            <b th:text="${deck.newCardsLearnCount}">8</b>
         </td>
 
         <td align="center">

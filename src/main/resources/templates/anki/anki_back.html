@@ -1,7 +1,9 @@
 <b>📝 Вопрос</b>
 
-<blockquote expandable th:utext="${question}">
+<blockquote expandable>
+    <th:block th:utext="${question}">
     Текст вопроса
+    </th:block>
 </blockquote>
 
 

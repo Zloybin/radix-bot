@@ -606,6 +606,11 @@ public class KeyboardBuilderImpl implements KeyboardBuilder {
         return new InlineKeyboardMarkup(rows);
     }
 
+    @Override
+    public InlineKeyboardButton buildSectionStatisticMenu(Section section) {
+        return buttonBuilder.buildSectionStatisticButton(section);
+    }
+
     //radTask
 
     @Override

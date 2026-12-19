@@ -408,6 +408,11 @@ public class ButtonBuilderImpl implements ButtonBuilder {
         return buildButtonWithoutRequest("resetFilterSetting", "Сбросить");
     }
 
+    @Override
+    public InlineKeyboardButton buildSectionStatisticButton(Section section) {
+        return buildButtonWithRequest("sectionStatistic", section.getRussianName(), section.name());
+    }
+
 
     @Override
     public InlineKeyboardButton buildFilterTaskLevelButton() {

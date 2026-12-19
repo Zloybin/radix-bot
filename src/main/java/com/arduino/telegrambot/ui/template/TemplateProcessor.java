@@ -5,6 +5,7 @@ import com.arduino.telegrambot.feature.anki.model.AnkiMenuDeckInfo;
 import com.arduino.telegrambot.feature.anki.model.raw.AnkiDeckStats;
 import com.arduino.telegrambot.feature.duocards.sentence.model.AnswerCheckResult;
 import com.arduino.telegrambot.feature.duocards.sentence.model.GeneratedExample;
+import com.arduino.telegrambot.feature.physik.enummeration.Section;
 import com.arduino.telegrambot.feature.physik.filter.model.TaskFilter;
 import com.arduino.telegrambot.feature.physik.model.SectionProgress;
 import com.arduino.telegrambot.model.DailyStrikeInfo;
@@ -26,6 +27,7 @@ public interface TemplateProcessor {
     String processPhysUserResultMessageTemplate(boolean result, String rightAnswer, String userAnswer, String section, String title, long taskNumber, int selfNumber, String taskLevel, String taskText, int pageNumber);
     String processRadUserResultMessageTemplate(boolean result, String rightAnswer, String userAnswer, String source, String target, String task);
     String processStatisticTemplate(List<SectionProgress> sectionProgresses);
+    String processStatisticTemplate(List<SectionProgress> sectionProgresses, SectionProgress selectedSectionProgress);
     String processAnkiUserProfileTemplate(List<AnkiMenuDeckInfo> ankiMenuDeckInfoList, Integer addedCardsCount);
     String processDuoCardsUserProfileTemplate();
     String processDecksMenuTemplate(Map<String, Integer> strikesTemplateData);

@@ -12,6 +12,7 @@ import com.arduino.telegrambot.telegram.TelegramService;
 import com.arduino.telegrambot.ui.template.TemplateProcessor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardButton;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -55,6 +56,8 @@ public class StatisticHandler implements UpdateHandler {
             var progressBar = progressBarProcessor.createProgressBar(sectionTaskCount, completedTaskCount, failedTaskCount);
             var percentage = progressBarProcessor.calculateCompletionPercentage(sectionTaskCount, completedTaskCount, failedTaskCount);
 
+            InlineKeyboardButton inlineKeyboardButton = keyboardBuilder.buildSectionStatisticMenu(section);
+
             String[] split = section.getRussianName().split(" ");
 
             var sectionProgress = SectionProgress.builder()
@@ -63,6 +66,8 @@ public class StatisticHandler implements UpdateHandler {
                     .completedTasks(completedTaskCount)
                     .failedTasks(failedTaskCount)
                     .progressBar(progressBar)
+                    .fullName(section.getRussianName())
+                    .hash(inlineKeyboardButton.getCallbackData())
                     .completionPercentage(percentage)
                     .build();
             sectionProgresses.add(sectionProgress);

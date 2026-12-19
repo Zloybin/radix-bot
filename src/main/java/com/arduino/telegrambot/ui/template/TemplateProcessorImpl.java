@@ -211,6 +211,14 @@ public class TemplateProcessorImpl implements TemplateProcessor {
     }
 
     @Override
+    public String processStatisticTemplate(List<SectionProgress> sectionProgresses, SectionProgress selectedSectionProgress) {
+        Context context = new Context();
+        context.setVariable("sections", sectionProgresses);
+        context.setVariable("selectedSectionProgress", selectedSectionProgress);
+        return engine.process("./phys/statistic", context);
+    }
+
+    @Override
     public String processAnkiUserProfileTemplate(List<AnkiMenuDeckInfo> ankiMenuDeckInfoList, Integer addedCardsCount) {
         Context context = new Context();
         context.setVariable("ankiMenuDeckInfoList", ankiMenuDeckInfoList);

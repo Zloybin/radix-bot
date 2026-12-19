@@ -132,4 +132,6 @@ public interface ButtonBuilder {
 
     InlineKeyboardButton buildCancelFilterSettingButton();
     InlineKeyboardButton buildResetFilterSettingButton();
+
+    InlineKeyboardButton buildSectionStatisticButton(Section section);
 }

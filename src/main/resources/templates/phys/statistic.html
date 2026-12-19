@@ -1,28 +1,45 @@
 <h2>📊 Прогресс по разделам</h2>
 
-<table bordered striped compact>
-<!--    <tr>-->
-<!--        <th>Раздел</th>-->
-<!--        <th align="center">Прогресс</th>-->
-<!--        <th align="right">Выполнено</th>-->
-<!--    </tr>-->
+<!-- Статистика выбранного раздела -->
+<th:block th:if="${selectedSectionProgress != null}">
 
+    <hr/>
+
+    <b th:text="${selectedSectionProgress.fullName}">18</b>
+
+    <hr/>
+
+    📚 Всего задач:
+    <b th:text="${selectedSectionProgress.totalTasks}">18</b>
+
+    <br/>
+
+    ✅ Решено:
+    <b th:text="${selectedSectionProgress.completedTasks}">11</b>
+
+    <br/>
+
+    ❌ Провалено:
+    <b th:text="${selectedSectionProgress.failedTasks}">3</b>
+
+    <br/>
+
+    ⏳ Осталось:
+    <b th:text="${selectedSectionProgress.totalTasks - selectedSectionProgress.completedTasks - selectedSectionProgress.failedTasks}">
+        4
+    </b>
+</th:block>
+
+<table bordered striped compact>
     <th:block th:each="section : ${sections}">
         <tr>
             <!-- Кнопка с названием раздела -->
-            <td>
             <td align="center">
                 <tg-button type="callback_data"
-                           data="open_physics"
+                           th:data="${section.hash}"
                            th:text="${section.section}">
                     Механика движения
                 </tg-button>
-            </td>
-<!--                <button-->
-<!--                        th:text="${section.section}"-->
-<!--                        data-request="TODO">-->
-<!--                    Механика движения-->
-<!--                </button>-->
             </td>
 
             <!-- Шкала прогресса -->

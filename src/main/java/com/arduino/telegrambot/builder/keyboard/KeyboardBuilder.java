@@ -4,6 +4,7 @@ import com.arduino.telegrambot.entity.Task;
 import com.arduino.telegrambot.feature.physik.enummeration.Section;
 import com.arduino.telegrambot.feature.physik.enummeration.TaskLevel;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.InlineKeyboardMarkup;
+import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKeyboardButton;
 
 import java.util.List;
 import java.util.Set;
@@ -73,6 +74,8 @@ public interface KeyboardBuilder {
     InlineKeyboardMarkup buildTaskLevelOptionMenu(Set<TaskLevel> taskLevels);
 
     InlineKeyboardMarkup buildTitleOptionMenu(Set<String> allTitles, Set<String> activeTitles);
+
+    InlineKeyboardButton buildSectionStatisticMenu(Section section);
 
 
 }

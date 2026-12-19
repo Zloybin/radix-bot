@@ -55,8 +55,10 @@ public class StatisticHandler implements UpdateHandler {
             var progressBar = progressBarProcessor.createProgressBar(sectionTaskCount, completedTaskCount, failedTaskCount);
             var percentage = progressBarProcessor.calculateCompletionPercentage(sectionTaskCount, completedTaskCount, failedTaskCount);
 
+            String[] split = section.getRussianName().split(" ");
+
             var sectionProgress = SectionProgress.builder()
-                    .section(section.getRussianName())
+                    .section(split[0])
                     .totalTasks(sectionTaskCount)
                     .completedTasks(completedTaskCount)
                     .failedTasks(failedTaskCount)

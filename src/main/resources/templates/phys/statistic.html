@@ -1,51 +1,43 @@
-
 <h2>📊 Прогресс по разделам</h2>
 
-<th:block th:each="section : ${sections}">
+<table bordered striped compact>
+<!--    <tr>-->
+<!--        <th>Раздел</th>-->
+<!--        <th align="center">Прогресс</th>-->
+<!--        <th align="right">Выполнено</th>-->
+<!--    </tr>-->
 
-    <hr/>
+    <th:block th:each="section : ${sections}">
+        <tr>
+            <!-- Кнопка с названием раздела -->
+            <td>
+            <td align="center">
+                <tg-button type="callback_data"
+                           data="open_physics"
+                           th:text="${section.section}">
+                    Механика движения
+                </tg-button>
+            </td>
+<!--                <button-->
+<!--                        th:text="${section.section}"-->
+<!--                        data-request="TODO">-->
+<!--                    Механика движения-->
+<!--                </button>-->
+            </td>
 
-<!--    <b>-->
-        <th:block th:text="${section.section}">
-        Механика движения
+            <!-- Шкала прогресса -->
+            <td align="center">
+                <b th:text="${section.progressBar}">
+                    🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜
+                </b>
+            </td>
+
+            <!-- Процент прохождения -->
+            <td align="right">
+                <b th:text="${section.completionPercentage + '%'}">
+                    61%
+                </b>
+            </td>
+        </tr>
     </th:block>
-<!--    </b>-->
-
-    <blockquote expandable>
-
-<!--        <aside align="center">-->
-
-            <b th:text="${section.completionPercentage + '%'}">
-                61%
-            </b>
-
-            <b th:text="${section.progressBar}">
-                🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜
-            </b>
-
-<!--        </aside>-->
-
-        <br/>
-        <br/>
-        📚 Всего задач:
-        <b th:text="${section.totalTasks}">18</b>
-
-        <br/>
-
-        ✅ Решено:
-        <b th:text="${section.completedTasks}">11</b>
-
-        <br/>
-
-        ❌ Провалено:
-        <b th:text="${section.failedTasks}">3</b>
-
-        <br/>
-
-        ⏳ Осталось:
-        <b th:text="${section.totalTasks - section.completedTasks - section.failedTasks}">
-            4
-        </b>
-    </blockquote>
-
-</th:block>
+</table>

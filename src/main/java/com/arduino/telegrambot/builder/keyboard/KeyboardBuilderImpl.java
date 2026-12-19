@@ -193,7 +193,10 @@ public class KeyboardBuilderImpl implements KeyboardBuilder {
 
         var deleteAnkiCardButton = buttonBuilder.buildDeleteAnkiCardButton();
         var markAnkiCardButton = buttonBuilder.buildMarkAnkiCardButton();
+        var markAnkiCardButtonProxy = buttonBuilder.buildMarkAnkiCardButton();
+        var editProxyButton = buttonProcessor.renameButton(markAnkiCardButtonProxy, "✏️");
         var row2 = new ArrayList<InlineKeyboardButton>();
+        row2.add(editProxyButton);
         row2.add(deleteAnkiCardButton);
         row2.add(markAnkiCardButton);
 

@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 public class ProgressBarProcessor {
 
     public String createProgressBar(int total, int correct, int incorrect) {
-        int segments = 10;
+        int segments =6;
 
         if (total == 0) {
             return "⬜".repeat(segments);

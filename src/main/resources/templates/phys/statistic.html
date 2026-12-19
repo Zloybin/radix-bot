@@ -1,5 +1,34 @@
 <h2>📊 Прогресс по разделам</h2>
 
+<table bordered striped compact>
+    <th:block th:each="section : ${sections}">
+        <tr>
+            <!-- Кнопка с названием раздела -->
+            <td align="center">
+                <tg-button type="callback_data"
+                           th:data="${section.hash}"
+                           th:text="${section.section}">
+                    Механика движения
+                </tg-button>
+            </td>
+
+            <!-- Шкала прогресса -->
+            <td align="center">
+                <b th:text="${section.progressBar}">
+                    🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜
+                </b>
+            </td>
+
+            <!-- Процент прохождения -->
+            <td align="right">
+                <b th:text="${section.completionPercentage + '%'}">
+                    61%
+                </b>
+            </td>
+        </tr>
+    </th:block>
+</table>
+
 <!-- Статистика выбранного раздела -->
 <th:block th:if="${selectedSectionProgress != null}">
 
@@ -29,32 +58,3 @@
         4
     </b>
 </th:block>
-
-<table bordered striped compact>
-    <th:block th:each="section : ${sections}">
-        <tr>
-            <!-- Кнопка с названием раздела -->
-            <td align="center">
-                <tg-button type="callback_data"
-                           th:data="${section.hash}"
-                           th:text="${section.section}">
-                    Механика движения
-                </tg-button>
-            </td>
-
-            <!-- Шкала прогресса -->
-            <td align="center">
-                <b th:text="${section.progressBar}">
-                    🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜
-                </b>
-            </td>
-
-            <!-- Процент прохождения -->
-            <td align="right">
-                <b th:text="${section.completionPercentage + '%'}">
-                    61%
-                </b>
-            </td>
-        </tr>
-    </th:block>
-</table>

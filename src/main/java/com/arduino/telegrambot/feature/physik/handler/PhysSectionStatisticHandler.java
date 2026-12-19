@@ -61,7 +61,7 @@ public class PhysSectionStatisticHandler implements UpdateHandler {
             InlineKeyboardButton inlineKeyboardButton = keyboardBuilder.buildSectionStatisticMenu(section);
 
             var sectionProgress = SectionProgress.builder()
-                    .section(split[0])
+                    .section("(" + split[0] + ")")
                     .totalTasks(sectionTaskCount)
                     .completedTasks(completedTaskCount)
                     .failedTasks(failedTaskCount)
